@@ -323,77 +323,290 @@
       283
      ],
      "captions": {
-      "48": "0048",
-      "49": "0049",
-      "51": "0051",
-      "53": "0053",
-      "56": "0056",
-      "57": "0057",
-      "146": "0146",
-      "148": "0148",
-      "150": "0150",
-      "152": "0152",
-      "154": "0154",
-      "156": "0156",
-      "158": "0158",
-      "160": "0160",
-      "162": "0162",
-      "164": "0164",
-      "166": "0166",
-      "168": "0168",
-      "170": "0170",
-      "172": "0172",
-      "174": "0174",
-      "176": "0176",
-      "178": "0178",
-      "180": "0180",
-      "182": "0182",
-      "184": "0184",
-      "186": "0186",
-      "188": "0188",
-      "190": "0190",
-      "192": "0192",
-      "194": "0194",
-      "196": "0196",
-      "198": "0198",
-      "200": "0200",
-      "202": "0202",
-      "204": "0204",
-      "206": "0206",
-      "208": "0208",
-      "210": "0210",
-      "212": "0212",
-      "214": "0214",
-      "216": "0216",
-      "218": "0218",
-      "220": "0220",
-      "222": "0222",
-      "224": "0224",
-      "226": "0226",
-      "228": "0228",
-      "230": "0230",
-      "232": "0232",
-      "234": "0234",
-      "236": "0236",
-      "238": "0238",
-      "240": "0240",
-      "242": "0242",
-      "244": "0244",
-      "246": "0246",
-      "248": "0248",
-      "250": "0250",
-      "252": "0252",
-      "254": "0254",
-      "256": "0256",
-      "258": "0258",
-      "260": "0260",
-      "262": "0262",
-      "264": "0264",
-      "266": "0266",
-      "268": "0268",
-      "270": "0270",
-      "272": "0272",
-      "274": "0274"
+      "48": {
+       "label": "",
+       "text": "INSCRIPTION DE LA STÈLE DE OU JONG."
+      },
+      "49": {
+       "label": "",
+       "text": "INSCRIPTION DE LA STÈLE DE OU PAN."
+      },
+      "51": {
+       "label": "",
+       "text": "PLAN DE LA SALLE. OU SONT DISPOSÉS LES BAS-RELIEFS DES TOMBES DE LA FAMILLE OU."
+      },
+      "53": {
+       "label": "",
+       "text": "FRAGMENT DE L'INSCRIPTION DE OU LÉANG."
+      },
+      "56": {
+       "label": "",
+       "text": "no caption"
+      },
+      "57": {
+       "label": "",
+       "text": "Chambrette du pseudo Ou Léang"
+      },
+      "146": {
+       "label": "PLANCHE I.",
+       "text": "Face nord du pilier de l'ouest."
+      },
+      "148": {
+       "label": "",
+       "text": "Fragment de la face nord du pilier de l'ouest."
+      },
+      "150": {
+       "label": "PLANCHE II.",
+       "text": "Face sud du pilier de l'ouest."
+      },
+      "152": {
+       "label": "PLANCHE III.",
+       "text": "Première pierre de la chambrette funéraire du pseudo Ou Léang."
+      },
+      "154": {
+       "label": "PLANCHE IV.",
+       "text": "Deuxième pierre de la chambrette funéraire du pseudo Ou Léang."
+      },
+      "156": {
+       "label": "PLANCHE V.",
+       "text": "Troisième pierre de la chambrette funéraire du pseudo Ou Léang."
+      },
+      "158": {
+       "label": "",
+       "text": "Fragment central de la Première planche d'objets merveilleux de bon augure. (On reconnait dans le premier registre le lin, dans le second l'animal à six pattes)."
+      },
+      "160": {
+       "label": "PLANCHE VI a.",
+       "text": "Fragment central de la seconde planche des objets merveilleux de bon augure."
+      },
+      "162": {
+       "label": "PLANCHE VI b.",
+       "text": "Fragment de gauche de la seconde planche des objets merveilleux de bon augure."
+      },
+      "164": {
+       "label": "PLANCHE VII.",
+       "text": "Fragment de la troisième planche des objets merveilleux de bon augure."
+      },
+      "166": {
+       "label": "PLANCHE VIII.",
+       "text": "Première pierre des chambres antérieures."
+      },
+      "168": {
+       "label": "PLANCHE IX.",
+       "text": "Deuxième pierre des chambres antérieures."
+      },
+      "170": {
+       "label": "PLANCHE X.",
+       "text": "Troisième pierre des chambres antérieures."
+      },
+      "172": {
+       "label": "PLANCHE XI.",
+       "text": "Quatrième pierre des chambres antérieures."
+      },
+      "174": {
+       "label": "PLANCHE XII a.",
+       "text": "Pignon de la cinquième pierre des chambres antérieures."
+      },
+      "176": {
+       "label": "PLANCHE XII b.",
+       "text": "Cinquième pierre des chambres antérieures."
+      },
+      "178": {
+       "label": "PLANCHE XIII.",
+       "text": "Sixième pierre des chambres antérieures."
+      },
+      "180": {
+       "label": "PLANCHE XIV.",
+       "text": "Septième pierre des chambres antérieures."
+      },
+      "182": {
+       "label": "",
+       "text": "Huitième pierre des chambres antérieures."
+      },
+      "184": {
+       "label": "",
+       "text": "Neuvième pierre des chambres antérieures."
+      },
+      "186": {
+       "label": "PLANCHE XV.",
+       "text": "Dixième pierre des chambres antérieures."
+      },
+      "188": {
+       "label": "PLANCHE XVI.",
+       "text": "Onzième pierre des chambres antérieures."
+      },
+      "190": {
+       "label": "PLANCHE XVII.",
+       "text": "Douzième pierre des chambres antérieures."
+      },
+      "192": {
+       "label": "PLANCHE XVIII.",
+       "text": "Première face de la treizième pierre des chambres antérieures."
+      },
+      "194": {
+       "label": "PLANCHE XIX.",
+       "text": "Seconde face de la treizième pierre des chambres antérieures."
+      },
+      "196": {
+       "label": "PLANCHE XX.",
+       "text": "Quatorzième pierre des chambres antérieures."
+      },
+      "198": {
+       "label": "",
+       "text": "Quinzième pierre des chambres antérieures."
+      },
+      "200": {
+       "label": "PLANCHE XXI a.",
+       "text": "Première pierre des chambres de gauche."
+      },
+      "202": {
+       "label": "PLANCHE XXI b.",
+       "text": "Pierre devant se raccorder à la première des chambres de gauche."
+      },
+      "204": {
+       "label": "PLANCHE XXII.",
+       "text": "Deuxième pierre des chambres de gauche."
+      },
+      "206": {
+       "label": "PLANCHE XXIII.",
+       "text": "Troisième pierre des chambres de gauche."
+      },
+      "208": {
+       "label": "PLANCHE XXIV.",
+       "text": "Quatrième pierre des chambres de gauche."
+      },
+      "210": {
+       "label": "PLANCHE XXV.",
+       "text": "Cinquième pierre des chambres de gauche."
+      },
+      "212": {
+       "label": "PLANCHE XXVI.",
+       "text": "Sixième pierre des chambres de gauche."
+      },
+      "214": {
+       "label": "PLANCHE XXVII.",
+       "text": "Septième pierre des chambres de gauche."
+      },
+      "216": {
+       "label": "PLANCHE XXVIII.",
+       "text": "Huitième pierre des chambres de gauche."
+      },
+      "218": {
+       "label": "PLANCHE XXIX.",
+       "text": "Première pierre des chambres postérieures."
+      },
+      "220": {
+       "label": "PLANCHE XXX.",
+       "text": "Deuxième pierre des chambres postérieures."
+      },
+      "222": {
+       "label": "PLANCHE XXXI.",
+       "text": "Troisième pierre des chambres postérieures."
+      },
+      "224": {
+       "label": "PLANCHE XXXII.",
+       "text": "Quatrième pierre des chambres postérieures."
+      },
+      "226": {
+       "label": "PLANCHE XXXIII.",
+       "text": "Cinquième pierre des chambres postérieur"
+      },
+      "228": {
+       "label": "",
+       "text": "Sixième pierre des chambres postérieures."
+      },
+      "230": {
+       "label": "PLANCHE XXXIV.",
+       "text": "Septième pierre des chambres postérieures."
+      },
+      "232": {
+       "label": "",
+       "text": "Huitième pierre des chambres postérieures."
+      },
+      "234": {
+       "label": "",
+       "text": "Neuvième pierre des chambres postérieures."
+      },
+      "236": {
+       "label": "",
+       "text": "Dixième pierre des chambres postérieures."
+      },
+      "238": {
+       "label": "PLANCHE XXXV.",
+       "text": "Bas-relief représentant la Visite de K'ong tse à Lao tse."
+      },
+      "240": {
+       "label": "PLANCHE XXXVI.",
+       "text": "Neuvième et première pierres des bas-reliefs du Hiao T'ang chan."
+      },
+      "242": {
+       "label": "PLANCHE XXXVII.",
+       "text": "Dixième et seconde pierres des bas-reliefs du Hiao T'ang chan."
+      },
+      "244": {
+       "label": "PLANCHE XXXVIII.",
+       "text": "Troisième et quatrième pierres des bas-reliefs du Hiao T'ang chan."
+      },
+      "246": {
+       "label": "PLANCHE XXXIX.",
+       "text": "Septième pierre des bas-reliefs du Hiao T'ang chan."
+      },
+      "248": {
+       "label": "PLANCHE XL.",
+       "text": "Cinquième pierre des bas-reliefs du Hiao T'ang chan."
+      },
+      "250": {
+       "label": "PLANCHE XLI.",
+       "text": "Sixième pierre des bas-reliefs du Hiao T'ang chan."
+      },
+      "252": {
+       "label": "PLANCHE XLIII.",
+       "text": "Pierre sculptée du village de Liéou."
+      },
+      "254": {
+       "label": "PLANCHE XLIV a.",
+       "text": "Première pierre de l'inscription de Wong Fang kang."
+      },
+      "256": {
+       "label": "PLANCHE XLIV b.",
+       "text": "Deuxième pierre de l'inscription de Wong Fang kang."
+      },
+      "258": {
+       "label": "PLANCHE XLIV c.",
+       "text": "Troisième pierre de l'inscription de Wong Fang kang."
+      },
+      "260": {
+       "label": "PLANCHE XLIV d.",
+       "text": "Quatrième pierre de l'inscription de Wong Fang kang."
+      },
+      "262": {
+       "label": "PLANCHE XLIV e.",
+       "text": "Cinquième pierre de l'inscription de Wong Fang kang."
+      },
+      "264": {
+       "label": "",
+       "text": "Pierre faisant suite à la cinquième de l'inscription de Wong Fang kang."
+      },
+      "266": {
+       "label": "PLANCHE XLIV f.",
+       "text": "Inscription de Ts'ien yong (Mur du sud après l'inscription de Wong Fang Kang)."
+      },
+      "268": {
+       "label": "",
+       "text": "Titre de l'inscription de Wong Fang kang."
+      },
+      "270": {
+       "label": "",
+       "text": "Inscription de Li Tong K'i (Mur du sud.)"
+      },
+      "272": {
+       "label": "",
+       "text": "Stèle de Ou pan."
+      },
+      "274": {
+       "label": "",
+       "text": "Inscriptions du Revers de la stèle de Ou pan."
+      }
      },
      "figure_scans": [
       2,
@@ -3692,9 +3905,65 @@
       "56": 445,
       "57": 447,
       "58": 449,
-      "61": 461
+      "61": 461,
+      "2": 19,
+      "3": 25,
+      "4": 28,
+      "5": 36,
+      "6": 37,
+      "7": 38,
+      "8": 45,
+      "9": 47,
+      "10": 48,
+      "11": 49,
+      "12": 60,
+      "13": 64,
+      "14": 65,
+      "15": 66,
+      "16": 67,
+      "17": 70,
+      "18": 75,
+      "19": 81,
+      "20": 82,
+      "21": 88,
+      "22": 92,
+      "23": 95,
+      "24": 106,
+      "25": 109,
+      "26": 114,
+      "28": 121,
+      "29": 123,
+      "30": 124,
+      "31": 133,
+      "32": 136,
+      "33": 143,
+      "34": 145,
+      "35": 146,
+      "36": 148,
+      "37": 149,
+      "38": 150,
+      "39": 152,
+      "40": 153,
+      "41": 158,
+      "42": 161,
+      "43": 162,
+      "44": 169,
+      "45": 171,
+      "46": 283,
+      "47": 305,
+      "48": 313,
+      "49": 315,
+      "50": 317,
+      "51": 319,
+      "59": 458,
+      "60": 459
      },
-     "roman_map": {},
+     "roman_map": {
+      "I": 334,
+      "II": 335,
+      "III": 385,
+      "IV": 417
+     },
      "facing_map": {},
      "other_labels": {
       "Inscription No 6": 376
@@ -3736,113 +4005,434 @@
       636
      ],
      "captions": {
-      "14": "0014",
-      "19": "0019",
-      "25": "0025",
-      "28": "0028",
-      "36": "0036",
-      "37": "0037",
-      "38": "0038",
-      "45": "0045",
-      "47": "0047",
-      "48": "0048",
-      "49": "0049",
-      "60": "0060",
-      "64": "0064",
-      "65": "0065",
-      "66": "0066",
-      "67": "0067",
-      "70": "0070",
-      "75": "0075",
-      "81": "0081",
-      "82": "0082",
-      "88": "0088",
-      "92": "0092",
-      "95": "0095",
-      "106": "0106",
-      "109": "0109",
-      "114": "0114",
-      "117": "0117",
-      "121": "0121",
-      "123": "0123",
-      "124": "0124",
-      "133": "0133",
-      "136": "0136",
-      "143": "0143",
-      "145": "0145",
-      "146": "0146",
-      "148": "0148",
-      "149": "0149",
-      "150": "0150",
-      "152": "0152",
-      "153": "0153",
-      "158": "0158",
-      "161": "0161",
-      "162": "0162",
-      "169": "0169",
-      "171": "0171",
-      "279": "0279",
-      "280": "0280",
-      "283": "0283",
-      "284": "0284",
-      "286": "0286",
-      "288": "0288",
-      "290": "0290",
-      "293": "0293",
-      "294": "0294",
-      "295": "0295",
-      "296": "0296",
-      "297": "0297",
-      "298": "0298",
-      "300": "0300",
-      "301": "0301",
-      "302": "0302",
-      "303": "0303",
-      "305": "0305",
-      "306": "0306",
-      "307": "0307",
-      "308": "0308",
-      "309": "0309",
-      "310": "0310",
-      "311": "0311",
-      "313": "0313",
-      "315": "0315",
-      "317": "0317",
-      "318": "0318",
-      "319": "0319",
-      "321": "0321",
-      "322": "0322",
-      "332": "0332",
-      "334": "0334",
-      "335": "0335",
-      "348": "0348",
-      "350": "0350",
-      "351": "0351",
-      "365": "0365",
-      "370": "0370",
-      "376": "0376",
-      "383": "0383",
-      "384": "0384",
-      "385": "0385",
-      "393": "0393",
-      "394": "0394",
-      "400": "0400",
-      "401": "0401",
-      "402": "0402",
-      "408": "0408",
-      "409": "0409",
-      "414": "0414",
-      "415": "0415",
-      "416": "0416",
-      "417": "0417",
-      "443": "0443",
-      "445": "0445",
-      "447": "0447",
-      "449": "0449",
-      "458": "0458",
-      "459": "0459",
-      "461": "0461",
-      "464": "0464"
+      "14": {
+       "label": "Fig. 1.",
+       "text": "Plan du T'ai chan."
+      },
+      "19": {
+       "label": "Fig. 2.",
+       "text": "Principale rue Nord-Sud de T'ai-ngan fou. Dans le fond, le sommet du T'ai chan."
+      },
+      "25": {
+       "label": "Fig. 3.",
+       "text": "Le T'ai chan et la plaine de T'ai-ngan fou. Vue prise de la colline Chö-cheou."
+      },
+      "28": {
+       "label": "Fig. 4.",
+       "text": "Stèles dans le temple du Hao-li chan."
+      },
+      "36": {
+       "label": "Fig. 5.",
+       "text": "Les deux dalles inférieures du coffre de pierre et la boîte de jade."
+      },
+      "37": {
+       "label": "Fig. 6.",
+       "text": "Le coffre de pierre fermé et muni de ses dix lattes de pierre."
+      },
+      "38": {
+       "label": "Fig. 7.",
+       "text": "Le coffre de pierre flanqué de ses contreforts."
+      },
+      "45": {
+       "label": "Fig. 8.",
+       "text": "Temple de la Pi hia yuan kiun sur le Hiao t'ang chan."
+      },
+      "47": {
+       "label": "Fig. 9.",
+       "text": "Face occidentale du temple de la Pi hia yuan kiun sur le Hiao t'ang chan."
+      },
+      "48": {
+       "label": "Fig. 10.",
+       "text": "Statue de la Pi hia yuan kiun dans le temple du Hiao t'ang chan."
+      },
+      "49": {
+       "label": "Fig. 11.",
+       "text": "La Pi hia yuan kiun et ses deux acolytes."
+      },
+      "60": {
+       "label": "Fig. 12.",
+       "text": "Les dernières rampes d'escaliers avant d'arriver à Nan t'ien men."
+      },
+      "64": {
+       "label": "Fig. 13.",
+       "text": "Les roches formant le sommet du T'ai chan dans la cour du temple Yu houang ting."
+      },
+      "65": {
+       "label": "Fig. 14.",
+       "text": "Statue du souverain de jade à l'intérieur du temple Yu houang ting."
+      },
+      "66": {
+       "label": "Fig. 15.",
+       "text": "Deux divinités placées à l'Est du souverain de jade dans le temple Yu houang ting."
+      },
+      "67": {
+       "label": "Fig. 16.",
+       "text": "Deux divinités placées à l'Ouest du souverain de jade dans le temple Yu houang ting."
+      },
+      "70": {
+       "label": "Fig. 17.",
+       "text": "Le stèle sans inscription au pied du temple Yu huang ting."
+      },
+      "75": {
+       "label": "Fig. 18.",
+       "text": "Le temple de l'Empereur vert sur le haut du T'ai chan."
+      },
+      "81": {
+       "label": "Fig. 19.",
+       "text": "Sur le haut du T'ai chan. Au premier plan, le temple de Confucius. Au second plan, le temple de la Pi hia yuan kiun (face occidentale). Entre les deux, la terrasse de la Grande Ourse."
+      },
+      "82": {
+       "label": "Fig. 20.",
+       "text": "Temple de la Pi hia yuan kiun au sommet du T'ai chan. Face orientale."
+      },
+      "88": {
+       "label": "Fig. 21.",
+       "text": "La montée du T'ai chan à la hauteur du Touei song chan. Au premier plan, des porteurs de chaises."
+      },
+      "92": {
+       "label": "Fig. 22.",
+       "text": "Les trois li pleins d'agrément."
+      },
+      "95": {
+       "label": "Fig. 23.",
+       "text": "Escarpement où on fait se reposer les chevaux."
+      },
+      "106": {
+       "label": "Fig. 24.",
+       "text": "Yu houang ko (no 110)."
+      },
+      "109": {
+       "label": "Fig. 25.",
+       "text": "Arc de triomphe T'ai tsong fang (no 115)."
+      },
+      "114": {
+       "label": "Fig. 26.",
+       "text": "T'ai yin pei (no 143). Inscription de l'année 1008."
+      },
+      "117": {
+       "label": "Fig. 27.",
+       "text": "Plan de la sous-préfecture de T'ai-ngan. (Extrait du T'ai-ngan hien tche)"
+      },
+      "121": {
+       "label": "Fig. 28.",
+       "text": "Statues de bronze doré dans le Ling-ying kong (no 766). Au premier plan, les deux assistants du côté Ouest, en avant de la Princesse des nuages colorés qui est nvisible. A l'arrière-plan, le Bodhisattva du côté Ouest et ses deux assistants."
+      },
+      "123": {
+       "label": "Fig. 29.",
+       "text": "Stèle de Hao-li chan"
+      },
+      "124": {
+       "label": "Fig. 30.",
+       "text": "Stèle de Hao-li chan"
+      },
+      "133": {
+       "label": "Fig. 31.",
+       "text": "Le Chou tchouang yuan (No 190)."
+      },
+      "136": {
+       "label": "Fig. 32.",
+       "text": "Temple de l'Empereur vert (No 199)."
+      },
+      "143": {
+       "label": "Fig. 33.",
+       "text": "Bassin destiné à recevoir les eaux du Tai miao."
+      },
+      "145": {
+       "label": "Fig. 34.",
+       "text": "Tong yo fang. Arc de triomphe devant l'entrée du Tai miao."
+      },
+      "146": {
+       "label": "Fig. 35.",
+       "text": "Plan du Tai miao."
+      },
+      "148": {
+       "label": "Fig. 36.",
+       "text": "Pierre du Fou-sang."
+      },
+      "149": {
+       "label": "Fig. 37.",
+       "text": "Esplanade au centre de la seconde cour du Tai miao."
+      },
+      "150": {
+       "label": "Fig. 38.",
+       "text": "Bassin en fonte (1101 ap. J.-C.), dans la seconde cour du Tai miao."
+      },
+      "152": {
+       "label": "Fig. 39.",
+       "text": "Pavillon à l'angle oriental de la façade du Siun ki tien."
+      },
+      "153": {
+       "label": "Fig. 40.",
+       "text": "Pilier de l'espèce dite che tch'ouang à l'Ouest de la seconde cour du Tai miao."
+      },
+      "158": {
+       "label": "Fig. 41.",
+       "text": "Les thuyas de l'époque des Han."
+      },
+      "161": {
+       "label": "Fig. 42.",
+       "text": "Gravure sur pierre représentant un des thuyas de l'époque des Han."
+      },
+      "162": {
+       "label": "Fig. 43.",
+       "text": "L'acacia de l'époque des T'ang."
+      },
+      "169": {
+       "label": "Fig. 44.",
+       "text": "Le temple de Confucius à T'ai-ngan fou."
+      },
+      "171": {
+       "label": "Fig. 45.",
+       "text": "Estrade pour les représentations théâtrales dans le Tch'eng houang miao de T'ai-ngan fou."
+      },
+      "279": {
+       "label": "",
+       "text": "Prière de 495 p.C."
+      },
+      "280": {
+       "label": "",
+       "text": "Fiches de jade de 666 p.C."
+      },
+      "283": {
+       "label": "Fig. 46.",
+       "text": "Stèle de 1377 p.C."
+      },
+      "284": {
+       "label": "",
+       "text": "Prière de 1378 p.C."
+      },
+      "286": {
+       "label": "",
+       "text": "Prière de 1359 p.C."
+      },
+      "288": {
+       "label": "",
+       "text": "Prière de 1397 p.C."
+      },
+      "290": {
+       "label": "",
+       "text": "Prière de 1407 p.C."
+      },
+      "293": {
+       "label": "",
+       "text": "Prière de 1435 p.C."
+      },
+      "294": {
+       "label": "",
+       "text": "Prière de 1438 p.C."
+      },
+      "295": {
+       "label": "",
+       "text": "Prière de 1444 p.C."
+      },
+      "296": {
+       "label": "",
+       "text": "Prière de 1452 p.C."
+      },
+      "297": {
+       "label": "",
+       "text": "Prière de 1455 p.C."
+      },
+      "298": {
+       "label": "",
+       "text": "Prière de 1470 p.C."
+      },
+      "300": {
+       "label": "",
+       "text": "Prière de 1477 p.C."
+      },
+      "301": {
+       "label": "",
+       "text": "Prière de 1485 p.C."
+      },
+      "302": {
+       "label": "",
+       "text": "Prière de 1491 p.C."
+      },
+      "303": {
+       "label": "",
+       "text": "Prière de 1494 p.C."
+      },
+      "305": {
+       "label": "Fig. 47.",
+       "text": "Stèle de 1510 p.C."
+      },
+      "306": {
+       "label": "",
+       "text": "Prière de 1511 p.C."
+      },
+      "307": {
+       "label": "",
+       "text": "Prière de 1532 p.C."
+      },
+      "308": {
+       "label": "",
+       "text": "Prière de 1538 p.C."
+      },
+      "309": {
+       "label": "",
+       "text": "Prière de 1553 p.C."
+      },
+      "310": {
+       "label": "",
+       "text": "Prière de 1554 p.C."
+      },
+      "311": {
+       "label": "",
+       "text": "Prière de 1554 p.C."
+      },
+      "313": {
+       "label": "Fig. 48.",
+       "text": "Stèle de 1561."
+      },
+      "315": {
+       "label": "Fig. 49.",
+       "text": "Stèle de 1565 p.C."
+      },
+      "317": {
+       "label": "Fig. 50.",
+       "text": "Stèle de 1572 p.C."
+      },
+      "318": {
+       "label": "",
+       "text": "Prière de 1554 p.C."
+      },
+      "319": {
+       "label": "Fig. 51.",
+       "text": "Stèle de 1676."
+      },
+      "321": {
+       "label": "",
+       "text": "Stèle de 5 Fivrier 1762."
+      },
+      "322": {
+       "label": "",
+       "text": "Stèle de 17 Fivrier 1762."
+      },
+      "332": {
+       "label": "Fig. 52.",
+       "text": "Inscription ki T'ai chan ming, 726 p.C."
+      },
+      "334": {
+       "label": "I",
+       "text": "no caption"
+      },
+      "335": {
+       "label": "II",
+       "text": "no caption"
+      },
+      "348": {
+       "label": "Fig. 53.",
+       "text": "T'ai yin pei. Inscription de 1008 p.C."
+      },
+      "350": {
+       "label": "I.",
+       "text": "no caption"
+      },
+      "351": {
+       "label": "II.",
+       "text": "no caption"
+      },
+      "365": {
+       "label": "",
+       "text": "no caption"
+      },
+      "370": {
+       "label": "",
+       "text": "Relation de Tou Fen-kie"
+      },
+      "376": {
+       "label": "",
+       "text": "Inscription No 6."
+      },
+      "383": {
+       "label": "I.",
+       "text": "Inscription No 7 (1285 p.C.)."
+      },
+      "384": {
+       "label": "II.",
+       "text": "Inscription No 7 (Suite)."
+      },
+      "385": {
+       "label": "III.",
+       "text": "Inscription No 7 (Suite)."
+      },
+      "393": {
+       "label": "I.",
+       "text": "Inscription No 8 (1284 p.C.)."
+      },
+      "394": {
+       "label": "II.",
+       "text": "Inscription No 8 (1284 p.C.)."
+      },
+      "400": {
+       "label": "Fig. 54.",
+       "text": "Inscription de 1285."
+      },
+      "401": {
+       "label": "I",
+       "text": "Inscription No 9 (1285 p.C.)"
+      },
+      "402": {
+       "label": "II",
+       "text": "Inscription No 9 (1285 p.C.)"
+      },
+      "408": {
+       "label": "",
+       "text": "no caption"
+      },
+      "409": {
+       "label": "Fig. 54bis.",
+       "text": "Inscription de 1370."
+      },
+      "414": {
+       "label": "I",
+       "text": "no caption"
+      },
+      "415": {
+       "label": "II",
+       "text": "no caption"
+      },
+      "416": {
+       "label": "III.",
+       "text": "no caption"
+      },
+      "417": {
+       "label": "IV",
+       "text": "no caption"
+      },
+      "443": {
+       "label": "Fig. 55.",
+       "text": "Tableau des cinq pics (1378) (T'ai-ngan fou)."
+      },
+      "445": {
+       "label": "Fig. 56.",
+       "text": "Tableau des cinq pics (1614?) (Teng-fong hien)."
+      },
+      "447": {
+       "label": "Fig. 57.",
+       "text": "Tableau des cinq pics (1614). (Au sommet du T'ai chan)"
+      },
+      "449": {
+       "label": "Fig. 58.",
+       "text": "Tableau des cinq pics (1682). (Si-ngan fou)"
+      },
+      "458": {
+       "label": "Fig. 59.",
+       "text": "Miroir avec inscription relative au T'ai chan."
+      },
+      "459": {
+       "label": "Fig. 60.",
+       "text": "Miroir avec inscription relative au T'ai chan."
+      },
+      "461": {
+       "label": "Fig. 61.",
+       "text": "Le sceau du T'ai chan."
+      },
+      "464": {
+       "label": "",
+       "text": "no caption"
+      }
      },
      "figure_scans": [
       7,
