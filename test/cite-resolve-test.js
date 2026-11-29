@@ -220,10 +220,59 @@ return (async () => {
     .filter((s) => s.embeddable && s.manifest).map((s) => s.manifest);
   check("embeddable manifests are IA or NDL only",
     manifests.length > 0 && manifests.every((u) => /archive\.org|dl\.ndl\.go\.jp/.test(u)), true);
-  // Only PDM items reached the register at all.
+  // Two NDL tiers reach the register, and each must keep to its own terms: an
+  // embeddable volume is PDM, and a link-only volume carries no manifest, which
+  // is what stops a closed item's images from ever being requested.
   const ndlAll = register.works.flatMap((w) => w.ndl_items || []);
-  check("every NDL item in the register is PDM",
-    ndlAll.length > 0 && ndlAll.every((i) => i.access === "PDM"), true);
+  const ndlOpen = ndlAll.filter((i) => i.embed);
+  const ndlLink = ndlAll.filter((i) => i.link_only);
+  check("every embeddable NDL item is PDM",
+    ndlOpen.length > 0 && ndlOpen.every((i) => i.access === "PDM"), true);
+  check("every NDL item is embeddable or link-only, never both",
+    ndlAll.every((i) => !!i.embed !== !!i.link_only), true);
+  check("no link-only NDL item carries a manifest",
+    ndlLink.every((i) => !i.manifest && !i.canvas_url_template && !i.frame_url_template), true);
+
+  console.log("\nthe restricted tier");
+  if (ndlLink.length) {
+    const sz = C.resolve("ShodoZenshu1930_32", "5: 12");
+    check("a restricted work resolves to its volume", !!sz, true);
+    const szs = sz && side(sz, "ndl");
+    check("the side is the volume, not a page", szs && szs.kind, "volume");
+    check("it is marked restricted", szs && szs.restricted, true);
+    check("it offers nothing to embed",
+      szs && szs.embeddable === false && szs.manifest === null, true);
+    check("it links the item page",
+      !!(szs && /dl\.ndl\.go\.jp\/pid\/\d+$/.test(szs.pageUrl)), true);
+    check("a volume the set does not have is refused",
+      C.resolve("ShodoZenshu1930_32", "99: 1"), null);
+  }
+
+  console.log("\n金石索: parallel series, and the edition guard");
+  const jsWork = C.work("Jinshisuo");
+  if (jsWork) {
+    check("twelve volumes registered", (jsWork.ia_items || []).length, 12);
+    const shi = C.resolve("Jinshisuo", "石索 5: 12");
+    check("石索 5 resolves", !!shi, true);
+    check("to the right identifier",
+      side(shi, "ia").pageUrl.indexOf("02090584.cn") >= 0, true);
+    // Nothing is claimed about the leaf: there is no concordance, so the side is
+    // the volume and says so.
+    check("as the volume, not the leaf", side(shi, "ia").kind, "volume");
+    check("offering nothing exact", side(shi, "ia").exact, false);
+    check("shi 5 reads the same",
+      side(C.resolve("Jinshisuo", "shi 5: 12"), "ia").pageUrl.indexOf("02090584.cn") >= 0, true);
+    check("金索 4 is a different volume",
+      side(C.resolve("Jinshisuo", "金索 4: 3"), "ia").pageUrl.indexOf("02090577.cn") >= 0, true);
+    check("a volume the set does not have is refused",
+      C.resolve("Jinshisuo", "石索 13: 1"), null);
+    // The guard. "4: 753-754" is how CLS_1 cites it, in the running pagination
+    // of a 1963 four-volume reprint. Volume 4 of THIS edition is 金索 4, a book
+    // of bronzes, and page 753 exists in neither. Refusing is the only honest
+    // answer: a wrong link would be worse than none.
+    check("a bare volume number is refused", C.resolve("Jinshisuo", "4: 753–754"), null);
+    check("so is a bare volume", C.resolve("Jinshisuo", "4"), null);
+  }
 
   console.log(fail ? `\n${fail} failure(s)` : "\nall passed");
   process.exit(fail ? 1 : 0);

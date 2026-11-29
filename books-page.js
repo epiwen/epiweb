@@ -39,9 +39,13 @@
       "</td></tr>";
   }
 
+  var SERIES_JA = { text: "解說", plates: "圖版", jin: "金索", shi: "石索" };
+
   function iaRow(it) {
+    var part = it.series ? (SERIES_JA[it.series] || it.series) + " " + it.vol : "";
     return "<tr>" +
-      '<td colspan="2"><a href="' + esc(it.details_url) + '" target="_blank" rel="noopener">' +
+      '<td colspan="2">' + (part ? "<strong>" + esc(part) + "</strong> " : "") +
+        '<a href="' + esc(it.details_url) + '" target="_blank" rel="noopener">' +
         esc(it.identifier) + " ↗</a></td>" +
       '<td class="num">' + n(count(it.page_map)) + "</td>" +
       '<td colspan="3" class="bk-zero">' +
@@ -53,6 +57,17 @@
 
   function ndlRow(i) {
     var anchors = count(i.page_map), plates = count(i.plate_refs);
+    // A link-only volume has no concordance to report, and saying so plainly is
+    // more use than four dashes: the reader needs to know it asks them to sign in.
+    if (i.link_only) {
+      return "<tr>" +
+        "<td>" + esc("vol. " + i.vol) + "</td>" +
+        '<td class="num">' + (i.canvases ? n(i.canvases) : '<span class="bk-zero">\u2013</span>') + "</td>" +
+        '<td colspan="4" class="bk-zero">no manifest is served, so no page can be linked ' +
+        "and nothing is embedded</td>" +
+        '<td><a href="' + esc(i.item_url) + '" target="_blank" rel="noopener">item \u2197</a>' +
+        '<div class="bk-zero">doi:' + esc(i.doi) + " \u00b7 NDL account</div></td></tr>";
+    }
     return "<tr>" +
       "<td>" + esc((i.series ? i.series + " " : "") + "vol. " + i.vol) + "</td>" +
       '<td class="num">' + n(i.canvases) + "</td>" +
@@ -71,9 +86,13 @@
 
   function workBlock(w) {
     var vols = w.volumes || [], ias = w.ia_items || [], ndl = w.ndl_items || [];
+    var ndlOpen = ndl.filter(function (i) { return !i.link_only; });
+    var ndlLink = ndl.filter(function (i) { return i.link_only; });
     var counts = [];
     if (vols.length) counts.push(vols.length + " Toyo Bunko volume" + (vols.length === 1 ? "" : "s"));
-    if (ndl.length) counts.push(ndl.length + " NDL volume" + (ndl.length === 1 ? "" : "s"));
+    if (ndlOpen.length) counts.push(ndlOpen.length + " NDL volume" + (ndlOpen.length === 1 ? "" : "s"));
+    if (ndlLink.length) counts.push(ndlLink.length + " NDL volume" + (ndlLink.length === 1 ? "" : "s") +
+      ", link only");
     if (ias.length) counts.push(ias.length + " Internet Archive item" + (ias.length === 1 ? "" : "s"));
     var head = '<div class="bk-work"><h3 class="bk-wt">' + esc(w.work_title) +
       ' <span class="bk-key">' + esc(w.citekey) + "</span></h3>" +
@@ -85,15 +104,20 @@
       "<th>Volume</th><th>Scans</th><th>Pages</th><th>Plates</th><th>Figures</th><th>Roman</th><th>Links</th>" +
       "</tr></thead><tbody>" +
       vols.map(volRow).join("") +
-      (ndl.length ? band("National Diet Library \u00b7 public domain, embeddable") +
-                    ndl.map(ndlRow).join("") : "") +
+      (ndlOpen.length ? band("National Diet Library \u00b7 public domain, embeddable") +
+                        ndlOpen.map(ndlRow).join("") : "") +
+      (ndlLink.length ? band("National Diet Library \u00b7 \u56f3\u66f8\u9928\u30fb\u500b\u4eba\u9001\u4fe1\u5bfe\u8c61: link only, an NDL account opens it") +
+                        ndlLink.map(ndlRow).join("") : "") +
       (ias.length ? band("Internet Archive") + ias.map(iaRow).join("") : "") +
       "</tbody></table>";
     var rights = [];
     if (vols.length) rights.push("Toyo Bunko: links only, personal-use licence.");
-    if (ndl.length) rights.push("NDL: Public Domain Mark, embeddable. Page anchors are the " +
+    if (ndlOpen.length) rights.push("NDL: Public Domain Mark, embeddable. Page anchors are the " +
       "library\u2019s own table of contents, so a page that is not a section start is placed at " +
       "the nearest section and marked \u2248.");
+    if (ndlLink.length) rights.push("NDL \u56f3\u66f8\u9928\u30fb\u500b\u4eba\u9001\u4fe1\u5bfe\u8c61: " +
+      "the library serves no manifest, so this is a link to the item page and nothing more. " +
+      "It opens for a reader signed in to the NDL.");
     if (ias.length) rights.push("Internet Archive: embeddable.");
     return head + table + '<p class="bk-rights">' + rights.join(" ") + "</p></div>";
   }
@@ -115,12 +139,42 @@
     if (window.EpiCiteView) window.EpiCiteView.wire(out);
   }
 
+  // The entity browser: book-entities.json, searched by name. It is loaded only
+  // when someone searches, because it is half a megabyte and the register above
+  // does not need it.
+  function entityBox() {
+    var q = el("bx-q").value.trim(), kind = el("bx-kind").value;
+    var headOnly = el("bx-head").checked, out = el("bx-out");
+    if (!window.EpiBookIndex) { out.innerHTML = '<span class="bk-zero">Index unavailable.</span>'; return; }
+    out.innerHTML = '<span class="bk-zero">Loading the index\u2026</span>';
+    window.EpiBookIndex.load().then(function () {
+      var r = window.EpiBookIndex.search(q, kind, 400);
+      var rows = headOnly ? r.rows.filter(function (m) { return m.heading; }) : r.rows;
+      if (!rows.length) {
+        out.innerHTML = '<span class="bk-zero">' +
+          (r.total ? "No name of that kind matches." : "No name matches \u201c" + esc(q) + "\u201d.") +
+          "</span>";
+        return;
+      }
+      var shown = rows.slice(0, 60);
+      out.innerHTML = '<p class="bk-sub">' + n(r.total) + " name" + (r.total === 1 ? "" : "s") +
+        " match" + (r.total === 1 ? "es" : "") +
+        (headOnly ? ", " + n(rows.length) + " of them headings" : "") +
+        (shown.length < rows.length ? "; showing the first " + shown.length : "") + ".</p>" +
+        '<ul class="bx-list">' + shown.map(window.EpiBookIndex.matchHtml).join("") + "</ul>";
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     el("bk-go").addEventListener("click", resolveBox);
+    el("bx-go").addEventListener("click", entityBox);
+    el("bx-q").addEventListener("keydown", function (e) { if (e.key === "Enter") entityBox(); });
+    el("bx-kind").addEventListener("change", entityBox);
+    el("bx-head").addEventListener("change", entityBox);
     el("bk-loc").addEventListener("keydown", function (e) { if (e.key === "Enter") resolveBox(); });
     el("bk-key").addEventListener("keydown", function (e) { if (e.key === "Enter") resolveBox(); });
 
-    fetch("digitised-books.json")
+    fetch("digitised-books.json?v=2")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         var works = (d && d.works) || [];

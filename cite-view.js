@@ -128,6 +128,9 @@
   // else, and it says so rather than passing for the plate itself.
   function chipLabel(s) {
     var name = SOURCE_SHORT[s.source] || s.source;
+    // A restricted volume says so on the chip rather than in a tooltip: the
+    // reader should know before clicking that it asks them to sign in.
+    if (s.restricted) return name + " \u00b7 sign-in";
     if (s.kind === "discussion") return name + " \u00b7 discussion";
     if (s.kind === "volume") return name + " \u00b7 volume";
     return name + (s.exact ? "" : " \u2248");

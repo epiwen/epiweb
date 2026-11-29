@@ -717,6 +717,7 @@
     }
 
     html += window.EpiCiteView ? window.EpiCiteView.host(rec.bibls) : "";
+    html += window.EpiBookIndex ? window.EpiBookIndex.host(rec.titleZh || rec.titleEn) : "";
 
     if (rec.licence) {
       html += sec("Licence", [
@@ -1012,6 +1013,7 @@
     else if (_rubOSD) { try { _rubOSD.destroy(); } catch (e) {} _rubOSD = null; }
 
     if (window.EpiCiteView) window.EpiCiteView.fill(view);
+    if (window.EpiBookIndex) window.EpiBookIndex.fill(view);
 
     var hc = view.querySelector(".hp-compare");
     if (hc) hc.addEventListener("click", function () {
@@ -1095,6 +1097,7 @@
     if (part.translationText)
       html += '<section class="hp-section"><h4 class="hp-st">Translation</h4><p class="hp-trans">' + esc(part.translationText) + '</p></section>';
     html += window.EpiCiteView ? window.EpiCiteView.host(part.bibls) : "";
+    html += window.EpiBookIndex ? window.EpiBookIndex.host(part.sutra || rec.titleZh) : "";
     html += '</div>';
     return html;
   }
@@ -1130,6 +1133,7 @@
         if (selectedItem !== item) return;   // user moved on before this resolved
         view.innerHTML = buildInscriptionPreview(rec, p, pIdx, tax);
         if (window.EpiCiteView) window.EpiCiteView.fill(view);
+    if (window.EpiBookIndex) window.EpiBookIndex.fill(view);
         var xml = partXml(rec, p);
         document.getElementById("preview-out").textContent = xml;
         currentXml = xml;

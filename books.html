@@ -97,8 +97,16 @@
         sets, and their licence covers personal use and requires permission for copying, so the
         app links to their pages and opens their own viewer in a separate window;
         <strong>Internet Archive</strong> permits embedding, so that is where the images in our
-        own IIIF viewer come from. Citations resolve wherever a record cites one of these
-        citekeys.</p>
+        own IIIF viewer come from; the <strong>National Diet Library</strong> has both, its
+        public-domain volumes embeddable and its 図書館・個人送信対象 volumes link-only, which
+        means a link to the item page and nothing else, opening for a reader signed in to the
+        NDL. Citations resolve wherever a record cites one of these citekeys.</p>
+      <p class="bk-intro">Not every book yields a page concordance, and where none can be
+        derived the register says so rather than inferring one. 金石索, an 1821 woodblock
+        compendium, is the plainest case: its OCR is noise, and the leaf number is printed in
+        the fold, which the scans cut off. Single leaves found by reading them are recorded by
+        hand instead, and they appear below under <em>what these volumes document</em>, badged
+        <em>read by hand</em>.</p>
 
       <div class="bk-try">
         <h2>Try a citation</h2>
@@ -110,14 +118,36 @@
         <div class="bk-out" id="bk-out"></div>
       </div>
 
+      <div class="bk-try">
+        <h2>What these volumes document</h2>
+        <p class="bk-sub" id="bx-sum">Names read out of the surveys’ own OCR: the run of characters
+          ending at a classifying word (碑, 銘, 造像, 寺, 窟, 塔, 拓本 …), with the frame each one
+          sits on. Candidates for a reader to judge, not an authority list, and not matched to the
+          catalogue. A name marked <em>heading</em> is one the book prints its section bullet
+          before, so the volume treats that monument rather than mentioning it.</p>
+        <div class="bk-try-row">
+          <input id="bx-q" placeholder="a name, e.g. 孔廟 or 大智禪師碑" size="26" />
+          <select id="bx-kind">
+            <option value="">all kinds</option>
+            <option value="i">inscriptions</option>
+            <option value="s">sites</option>
+            <option value="r">rubbings</option>
+          </select>
+          <label class="bk-zero"><input type="checkbox" id="bx-head" /> headings only</label>
+          <button class="btn small" id="bx-go" type="button">Search</button>
+        </div>
+        <div class="bk-out" id="bx-out"></div>
+      </div>
+
       <div id="bk-list"><p class="catalog-loading">Loading…</p></div>
     </main>
 
     <div id="toast" role="status" aria-live="polite"></div>
     <script src="favorites.js?v=2"></script>
-    <script src="cite-resolve.js?v=3"></script>
-    <script src="cite-view.js?v=3"></script>
-    <script src="books-page.js?v=3"></script>
+    <script src="cite-resolve.js?v=4"></script>
+    <script src="cite-view.js?v=4"></script>
+    <script src="book-entities.js?v=1"></script>
+    <script src="books-page.js?v=4"></script>
     <script src="nav.js"></script>
   </body>
 </html>

@@ -67,7 +67,10 @@
  * refuses when more than one claims the same label.
  */
 (function (w) {
-  var URL_REGISTER = "digitised-books.json";
+  // Versioned, because GitHub Pages serves this file with a long cache and a
+  // reader holding yesterday's copy would silently resolve against yesterday's
+  // register. Bump it whenever the built file changes.
+  var URL_REGISTER = "digitised-books.json?v=2";
   var IIIF_IA = "https://iiif.archive.org/iiif/";
 
   var reg = null;        // the parsed register
@@ -119,7 +122,10 @@
   // is read rather than refused.
   var SERIES_WORD = [
     [/^(?:plates?|pl)$/i, "plates"], [/^(?:圖版|図版)$/, "plates"],
-    [/^(?:text|txt)$/i, "text"], [/^(?:解說|解説|評解)$/, "text"]
+    [/^(?:text|txt)$/i, "text"], [/^(?:解說|解説|評解)$/, "text"],
+    // 金石索 is 金索 (bronzes) 1-6 beside 石索 (stone) 1-6, so a volume number
+    // alone does not say which book is meant.
+    [/^(?:金索|jin)$/i, "jin"], [/^(?:石索|shi)$/i, "shi"]
   ];
 
   function seriesOf(word) {
@@ -298,23 +304,43 @@
    * covers the same span as the volume cited.
    */
 
-  function iaFor(wk) {
+  function iaFor(wk, loc) {
     if (!wk.ia_items || !wk.ia_items.length) return null;
+
+    // A work whose IA items name parallel series (金石索: 金索 1-6 beside
+    // 石索 1-6) is only addressable when the citation says which series. A bare
+    // "4: 753" names a volume of something, and sending it to 金索 4 would be a
+    // guess, so it is refused. This is also what keeps a locus belonging to
+    // another edition out: the biblio record for 金石索 is a 1963 reprint in
+    // four 册 with running pagination, and that is not this book's numbering.
+    var split = false, i;
+    for (i = 0; i < wk.ia_items.length; i++) if (wk.ia_items[i].series) split = true;
+    if (split) {
+      if (!loc || !loc.series) return null;
+      for (i = 0; i < wk.ia_items.length; i++) {
+        var it = wk.ia_items[i];
+        if (it.series !== loc.series) continue;
+        if (loc.volume != null && String(it.vol) !== String(loc.volume)) continue;
+        return { item: it, pageSafe: false };
+      }
+      return null;
+    }
+
     var safe = wk.volumes.length <= 1 || wk.ia_items.length >= wk.volumes.length;
-    for (var i = 0; i < wk.ia_items.length; i++) {
+    for (i = 0; i < wk.ia_items.length; i++) {
       if (wk.ia_items[i].page_map_verified) return { item: wk.ia_items[i], pageSafe: safe };
     }
     return { item: wk.ia_items[0], pageSafe: false };
   }
 
   function iaSide(wk, loc) {
-    var ia = iaFor(wk);
+    var ia = iaFor(wk, loc);
     if (!ia) return null;
     var side = {
       source: "ia",
       sourceLabel: "Internet Archive",
       kind: "volume",
-      volume: "", series: "", key: loc.key,
+      volume: ia.item.vol || "", series: ia.item.series || "", key: loc.key,
       exact: false,
       embeddable: !!ia.item.embed,
       pageUrl: ia.item.details_url || null,
@@ -397,13 +423,19 @@
       kind: "volume",
       key: loc.key,
       exact: false,
+      // A link-only volume is 図書館・個人送信対象: the library serves no
+      // manifest for it, so there is nothing to embed and nothing to place a
+      // page in. Saying so is the whole of what this side can offer.
       embeddable: !!item.embed,
+      restricted: !!item.link_only,
       pageUrl: item.item_url,
       viewerUrl: item.item_url,
-      manifest: item.manifest || null,
+      manifest: item.embed ? (item.manifest || null) : null,
       canvasUrl: null, canvasIndex: null, scan: null,
       doi: item.doi || "",
-      note: "the volume, not this page"
+      note: item.link_only
+        ? "the volume at the NDL; readable with an NDL account"
+        : "the volume, not this page"
     };
   }
 
@@ -428,6 +460,10 @@
     var item = ndlPick(wk, loc);
     if (!item) return [];
     var out = [], side = ndlBase(item, loc);
+
+    // Nothing about a link-only volume can be made exact: no manifest, no table
+    // of contents, no frames. The volume, and the reader takes it from there.
+    if (item.link_only) return [side];
 
     if (loc.unit === "page" || loc.unit === "roman") {
       var f = frameFor(item, loc);
@@ -475,9 +511,13 @@
     var tb = toyobunkoSide(wk, loc);
     if (tb) sides.push(tb);
     ndlSides(wk, loc).forEach(function (x) { sides.push(x); });
-    // The Internet Archive only ever stands beside a Toyo Bunko hit: on its own
-    // it would offer the volume for every citation, which is noise.
-    if (tb) { var ia = iaSide(wk, loc); if (ia) sides.push(ia); }
+    // Where a work has another source, the Internet Archive only stands beside a
+    // Toyo Bunko hit: on its own it would offer the volume for every citation,
+    // which is noise. Where IA is the only source there is nothing else to show,
+    // so it stands alone, and what keeps that from being noise is iaFor()'s own
+    // refusal of a locus the work's volume scheme cannot interpret.
+    var ia, soleSource = !(wk.volumes || []).length && !(wk.ndl_items || []).length;
+    if (tb || soleSource) { ia = iaSide(wk, loc); if (ia) sides.push(ia); }
     if (!sides.length) return null;
 
     var firstNdl = sides.filter(function (x) { return x.source === "ndl"; })[0];

@@ -949,3 +949,24 @@ textarea.mono { font-family: "SF Mono", Menlo, monospace; }
 .btn-oauth:hover { background: #32383f; border-color: #32383f; }
 .login-fullscope { display: flex; align-items: flex-start; gap: .4rem; margin-top: .55rem; font-size: .76rem; color: var(--muted); text-align: left; line-height: 1.4; }
 .login-fullscope input { width: auto; margin: .15rem 0 0; flex: 0 0 auto; }
+
+/* --- book-entities.js: what the digitised surveys document ---------------- */
+.bx-host:empty { display: none; }
+.bx-note { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: .72rem; margin-left: .45rem; }
+.bx-list { list-style: none; margin: 0; padding: 0; }
+.bx-match { padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.bx-match:last-child { border-bottom: 0; }
+.bx-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; }
+.bx-name { font-size: .92rem; }
+.bx-kind { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.bx-badge { font-size: .68rem; border: 1px solid var(--line); border-radius: 3px; padding: 0 .25rem; color: var(--accent); }
+.bx-how { font-size: .72rem; color: var(--muted); margin-left: auto; }
+.bx-vols { list-style: none; margin: .15rem 0 0; padding: 0; font-size: .78rem; }
+.bx-vols li { display: flex; flex-wrap: wrap; gap: .4rem; padding: .05rem 0; }
+.bx-vol { color: var(--fg, inherit); }
+.bx-frames { color: var(--muted); }
+.bx-frames a { color: var(--accent); }
+.bx-more, .bx-foot { font-size: .74rem; color: var(--muted); margin: .4rem 0 0; }
+.bx-en { font-size: .76rem; color: var(--muted); }
+.bx-anchor { border-color: var(--accent); }
+.bx-shows { font-size: .76rem; color: var(--muted); margin: .15rem 0 .1rem; line-height: 1.45; }
