@@ -67,11 +67,16 @@ through the Contents API with the token (no access → 404 → privacy enforced 
 GitHub). Layout: `collections/<package>/*.xml` plus an optional
 `_package.json`. Open via catalog → Collections….
 
-Two repositories did **not** move to the organisation:
+Three repositories did **not** move to the organisation and still read
+`pleuston`:
 
 - `pleuston/epiwen-stonesutras-data` (private), an opt-in collection.
+- `pleuston/epiwen-zezhou-data` (private), another one.
 - `pleuston/epiwen-workshop` (public), the write target of `workshop.html`,
   which still names `pleuston` in its own code.
+
+`collections.js` can hold **one** private add-on repo at a time, so the
+stonesutras and zezhou collections cannot be loaded together.
 
 ---
 
