@@ -11,6 +11,7 @@
  *   remove(id)                   -> void
  *   viewerHref(manifests)        -> "viewer.html?manifest=…&manifest=…"
  *   detach(manifests)            -> open the viewer in a detached popup window
+ *   detachExternal(url, name)    -> the same popup for a viewer we do not host
  */
 (function (w) {
   var KEY = "epiwen_favorites";
@@ -62,6 +63,20 @@
       var name = "epiwen-viewer-" + Date.now().toString(36);
       return w.open(viewerHref(manifests), name,
         "popup=yes,width=1500,height=950,scrollbars=yes,resizable=yes");
+    },
+
+    /* The same popup for a viewer we do NOT host: at present Toyo Bunko's, whose
+     * licence covers reading but not copying, so the app opens their viewer on
+     * their own site instead of pulling their images into ours. A second call
+     * with the same name reuses the window rather than stacking popups.
+     * window.opener is severed: the page is someone else's. */
+    detachExternal: function (url, name) {
+      if (!url) return null;
+      var win = "epiwen-ext-" + String(name || "viewer").replace(/[^A-Za-z0-9_-]/g, "-");
+      var p = w.open(url, win,
+        "popup=yes,width=1500,height=950,scrollbars=yes,resizable=yes");
+      try { if (p) p.opener = null; } catch (e) { /* cross-origin, already severed */ }
+      return p;
     }
   };
 })(window);

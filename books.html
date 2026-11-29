@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Epiwen · Digitised Books</title>
+    <link rel="stylesheet" href="styles.css?v=6" />
+    <script src="auth.js?v=4"></script>
+    <style>
+      .bk-main { padding: 1.2rem 1.5rem 3rem; max-width: 72rem; }
+      .bk-main h1 { font-size: 1.25rem; margin: 0 0 .2rem; }
+      .bk-intro { font-size: .85rem; color: var(--muted); margin: 0 0 1.2rem; max-width: 56rem; line-height: 1.55; }
+      .bk-intro a { color: var(--accent); }
+      .bk-work { border: 1px solid var(--line); border-radius: 7px; padding: .8rem .9rem; margin-bottom: .9rem; }
+      .bk-wt { font-size: .98rem; font-weight: 600; margin: 0 0 .1rem; }
+      .bk-key { font-family: "SF Mono", Menlo, monospace; font-size: .78rem; color: var(--accent); }
+      .bk-sub { font-size: .8rem; color: var(--muted); margin: 0 0 .6rem; }
+      .bk-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+      .bk-table th, .bk-table td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .bk-table thead th { font-weight: 600; color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; }
+      .bk-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .bk-table a { color: var(--accent); }
+      .bk-zero { color: var(--muted); }
+      .bk-rights { font-size: .78rem; color: var(--muted); margin: .5rem 0 0; }
+      .bk-try { border: 1px solid var(--line); border-radius: 7px; padding: .8rem .9rem; margin-bottom: 1.2rem; background: #fcfbfa; }
+      .bk-try h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 0 0 .5rem; }
+      .bk-try-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+      .bk-try input { font: inherit; font-size: .85rem; padding: .25rem .4rem; }
+      .bk-out { margin-top: .6rem; min-height: 1.4em; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><a href="index.html" class="brand-home">Epiwen</a></div>
+        <nav class="sitenav">
+          <div class="nav-group">
+            <button class="nav-group-btn">Explore</button>
+            <div class="nav-group-dropdown">
+              <a href="map.html" class="sitenav-link">Map</a>
+              <a href="graph.html" class="sitenav-link">Graph</a>
+            </div>
+          </div>
+          <span class="nav-pipe">|</span>
+          <div class="nav-group">
+            <button class="nav-group-btn">Catalogs</button>
+            <div class="nav-group-dropdown">
+              <a href="sites.html" class="sitenav-link">Sites</a>
+              <a href="catalog.html" class="sitenav-link">Objects</a>
+              <a href="catalog.html?tab=inscriptions" class="sitenav-link">Inscriptions</a>
+              <a href="catalog.html?tab=rubbings" class="sitenav-link">Rubbings</a>
+              <a href="glyphs.html" class="sitenav-link">Glyphs</a>
+            </div>
+          </div>
+          <span class="nav-pipe">|</span>
+          <div class="nav-group">
+            <button class="nav-group-btn">Authorities</button>
+            <div class="nav-group-dropdown">
+              <a href="vocabularies.html" class="sitenav-link">Vocabularies</a>
+              <a href="persons.html" class="sitenav-link">Persons</a>
+              <a href="institutions.html" class="sitenav-link">Institutions</a>
+              <a href="time.html" class="sitenav-link">Time</a>
+              <a href="places.html" class="sitenav-link">Places</a>
+            </div>
+          </div>
+          <span class="nav-pipe">|</span>
+          <div class="nav-group">
+            <button class="nav-group-btn">References</button>
+            <div class="nav-group-dropdown">
+              <a href="bibliography.html" class="sitenav-link">Bibliography</a>
+              <a href="premodern-sources.html" class="sitenav-link">Premodern Sources</a>
+              <a href="modern-corpora.html" class="sitenav-link">Modern Corpora</a>
+              <a href="books.html" class="sitenav-link active">Digitised Books</a>
+            </div>
+          </div>
+          <span class="nav-pipe">|</span>
+          <div class="nav-group">
+            <button class="nav-group-btn">Documentation</button>
+            <div class="nav-group-dropdown">
+              <a href="about.html" class="sitenav-link">About</a>
+              <a href="ontology.html" class="sitenav-link">Ontology</a>
+              <a href="project-wiki.html" class="sitenav-link">Project Wiki</a>
+              <a href="issues.html" class="sitenav-link">Issues</a>
+              <a href="logs.html" class="sitenav-link">Logs</a>
+            </div>
+          </div>
+        </nav>
+      <div class="topbar-end"><a href="bookmarks.html" class="topbar-icon" title="Bookmarks">🔖</a><button onclick="EpiAuth.signOut()" class="btn small">Sign out</button></div>
+    </header>
+
+    <main class="bk-main">
+      <h1>Digitised books</h1>
+      <p class="bk-intro">Printed works whose pages the app can link to directly, so a citation
+        such as <code>Chavannes1909, Pl. CLVIII</code> becomes a link to that plate. Each volume
+        carries a concordance from its own printed labels to the scan, read from the library’s
+        page index, never inferred from order. Two sources, and they are not interchangeable:
+        <strong>Toyo Bunko</strong> (NII Digital Silk Road) has the better scans and the complete
+        sets, and their licence covers personal use and requires permission for copying, so the
+        app links to their pages and opens their own viewer in a separate window;
+        <strong>Internet Archive</strong> permits embedding, so that is where the images in our
+        own IIIF viewer come from. Citations resolve wherever a record cites one of these
+        citekeys.</p>
+
+      <div class="bk-try">
+        <h2>Try a citation</h2>
+        <div class="bk-try-row">
+          <input id="bk-key" placeholder="citekey, e.g. Chavannes1909" size="24" />
+          <input id="bk-loc" placeholder="locus, e.g. Pl. CLVIII" size="20" />
+          <button class="btn small" id="bk-go" type="button">Resolve</button>
+        </div>
+        <div class="bk-out" id="bk-out"></div>
+      </div>
+
+      <div id="bk-list"><p class="catalog-loading">Loading…</p></div>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="favorites.js?v=2"></script>
+    <script src="cite-resolve.js?v=3"></script>
+    <script src="cite-view.js?v=3"></script>
+    <script src="books-page.js?v=3"></script>
+    <script src="nav.js"></script>
+  </body>
+</html>

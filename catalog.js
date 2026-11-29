@@ -377,6 +377,26 @@
                    editionText: editionText2, translationText: translationText2 });
     }
 
+    // Bibliography divisions. One inside a textpart belongs to that inscription;
+    // one at body level belongs to the record.
+    var bibls = [];
+    allDivs.forEach(function (div) {
+      if (div.getAttribute("type") !== "bibliography") return;
+      var gs = window.EpiCiteView ? window.EpiCiteView.groupsFrom(div) : [];
+      if (!gs.length) return;
+      var host = div.parentNode, pn = "";
+      while (host && host.nodeType === 1 && host.getAttribute) {
+        if (host.getAttribute("type") === "textpart") { pn = host.getAttribute("n") || ""; break; }
+        host = host.parentNode;
+      }
+      var part = pn ? parts.filter(function (x) { return x.n === pn; })[0] : null;
+      if (part) part.bibls = (part.bibls || []).concat(gs);
+      else bibls = bibls.concat(gs);
+    });
+    // A single-text record keeps its one bibliography with the text as well, so
+    // the inscription view is not empty where the object view has it.
+    if (bibls.length && parts.length === 1 && !parts[0].bibls) parts[0].bibls = bibls;
+
     // Facsimile images (rubbings): <facsimile><graphic url="…IIIF…"/> + source link
     var images = qns(doc, "graphic")
       .map(function (g) { return g.getAttribute("url"); })
@@ -456,7 +476,7 @@
       licence: licence, licenceTarget: licenceTarget,
       changeWhen: changeWhen, changeWho: changeWho, changeNote: changeNote,
       dataSource: _cnKind ? dataSourceOf(doc) : "",
-      agents: agents, genre: genre, tradition: tradition,
+      agents: agents, genre: genre, tradition: tradition, bibls: bibls,
       parts: parts, rawXml: xmlText
     };
   }
@@ -695,6 +715,8 @@
       if (lr) html += '<section class="hp-section"><h4 class="hp-st">Language</h4>' +
                       '<dl class="hp-dl">' + lr + '</dl></section>';
     }
+
+    html += window.EpiCiteView ? window.EpiCiteView.host(rec.bibls) : "";
 
     if (rec.licence) {
       html += sec("Licence", [
@@ -989,6 +1011,8 @@
     if (rv) mountRubbingViewer(rv);
     else if (_rubOSD) { try { _rubOSD.destroy(); } catch (e) {} _rubOSD = null; }
 
+    if (window.EpiCiteView) window.EpiCiteView.fill(view);
+
     var hc = view.querySelector(".hp-compare");
     if (hc) hc.addEventListener("click", function () {
       var m = hc.getAttribute("data-manifest");
@@ -1070,6 +1094,7 @@
       html += '<section class="hp-section"><h4 class="hp-st">Transcription</h4><pre class="hp-text">' + esc(part.editionText) + '</pre></section>';
     if (part.translationText)
       html += '<section class="hp-section"><h4 class="hp-st">Translation</h4><p class="hp-trans">' + esc(part.translationText) + '</p></section>';
+    html += window.EpiCiteView ? window.EpiCiteView.host(part.bibls) : "";
     html += '</div>';
     return html;
   }
@@ -1104,6 +1129,7 @@
       taxP.catch(function () { return null; }).then(function (tax) {
         if (selectedItem !== item) return;   // user moved on before this resolved
         view.innerHTML = buildInscriptionPreview(rec, p, pIdx, tax);
+        if (window.EpiCiteView) window.EpiCiteView.fill(view);
         var xml = partXml(rec, p);
         document.getElementById("preview-out").textContent = xml;
         currentXml = xml;
@@ -1544,6 +1570,11 @@
   }
   function compareSet(a) { sessionStorage.setItem("epiwen_compare", JSON.stringify(a)); renderCompareBar(); }
   function compareHas(m) { return compareGet().indexOf(m) !== -1; }
+
+  // Let a citation's Internet Archive leaf go onto the same comparison bar as a
+  // rubbing. Toyo Bunko never reaches it: cite-resolve.js offers nothing of
+  // theirs for embedding.
+  if (window.EpiCiteView) window.EpiCiteView.setCompare({ has: compareHas, toggle: compareToggle });
   function compareToggle(m) {
     var a = compareGet(), i = a.indexOf(m);
     if (i === -1) a.push(m); else a.splice(i, 1);

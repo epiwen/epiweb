@@ -46,6 +46,9 @@
     <div id="mirador"></div>
 
     <script src="bookmarks.js"></script>
+    <!-- EpiFavorites: the Detach and Save buttons below call it. Without this
+         the buttons were silently inert, since both call sites are guarded. -->
+    <script src="favorites.js?v=2"></script>
     <script>
       (function () {
         var params = new URLSearchParams(window.location.search);
