@@ -115,6 +115,64 @@
       </section>
 
       <section class="docs-section">
+        <h2>Digitised books, their pages and their illustrations</h2>
+        <p>
+          A citation of printed scholarship can become a link to the page, plate or figure
+          itself. The register of what is reachable is <a href="books.html">Digitised
+          Books</a>, under <em>References</em>. Three sources sit behind it and they are not
+          interchangeable, because their licences differ: <strong>Toyo Bunko</strong> (NII
+          Digital Silk Road) is linked and never embedded, as their licence covers personal
+          use only; the <strong>Internet Archive</strong> permits embedding, so that is where
+          images in our own IIIF viewer come from; the <strong>National Diet Library</strong>
+          has two tiers of its own, its public-domain volumes embeddable and its
+          図書館・個人送信対象 volumes link-only, which opens for a reader signed in to the NDL
+          and is labelled <em>sign-in</em> so nobody clicks blind.
+        </p>
+        <p>
+          Every concordance is read from a library's own page index. Nothing is inferred from
+          the order of the scans, and where a book yields no concordance the register says so
+          rather than guessing: a page placed at the nearest section start is marked
+          <strong>≈</strong> and names the section it was placed at.
+        </p>
+        <h3>Three ways to reach an illustration</h3>
+        <ul class="docs-list">
+          <li><strong>From a citation.</strong> A <code>&lt;citedRange&gt;</code> naming a
+            plate, figure or page resolves by itself: the chips beside the citation in a
+            record are the resolved links. To try one by hand, use <em>Try a citation</em> on
+            the Digitised Books page, for instance <code>Chavannes1909</code> plus
+            <code>Pl. CLVIII</code>.</li>
+          <li><strong>From a name.</strong> <em>What these volumes document</em> on the same
+            page searches an index of the names the digitised surveys carry, with the frame
+            each one sits on. Filters: by kind, <em>headings only</em> for the names a book
+            prints its section bullet before, and <em>read by hand</em> for the leaves
+            described below. Leaving the query empty and ticking <em>read by hand</em> lists
+            them all.</li>
+          <li><strong>From a record, by itself.</strong> An object or inscription record shows
+            <em>In the digitised surveys</em> under its bibliography whenever its title meets a
+            name in the index. Nothing needs to be searched: if there is something, it is
+            there.</li>
+        </ul>
+        <h3>Candidates, and leaves read by hand</h3>
+        <p>
+          The index is built from the OCR of two 1930s photographic surveys, taking the run of
+          characters that ends at a classifying word (碑, 銘, 造像, 寺, 窟, 塔, 拓本 and the
+          rest). Those are <strong>candidates</strong>, never identifications: deciding that a
+          name in a 1939 volume is the same stone as a record's title is a judgement about
+          identity, so nothing is stored in the data, every match states how it matched, and
+          the judgement stays with the reader.
+        </p>
+        <p>
+          A few leaves carry more weight. Where a book yields no concordance at all, single
+          leaves are located by reading them and recorded with the date and with what each one
+          shows. They are badged <strong>read by hand</strong> and sort above any OCR
+          candidate. This is how the woodcut facsimiles in the 1821 《金石索》 are reachable:
+          its OCR is unusable and its leaf numbers are printed in the fold, which the scans cut
+          off, so three leaves were found by reading the headings in the margin. One of them is
+          the woodcut of the Culai Shan rubbing that the CLS records cite as a witness.
+        </p>
+      </section>
+
+      <section class="docs-section">
         <h2>Scope</h2>
         <p>
           The tool covers the <strong>teiHeader + physical description + edition skeleton</strong> —
@@ -143,7 +201,8 @@
             <tr><td><code>index.html</code></td><td>Landing page</td></tr>
             <tr><td><code>catalog.html</code></td><td>Searchable record catalog</td></tr>
             <tr><td><code>editor.html</code></td><td>EpiDoc form editor</td></tr>
-            <tr><td><code>docs.html</code></td><td>This page</td></tr>
+            <tr><td><code>about.html</code></td><td>This page</td></tr>
+            <tr><td><code>books.html</code></td><td>Register of digitised books; citation tester; index of what the volumes document</td></tr>
             <tr><td><code>vocab.js</code></td><td>Controlled vocabularies + reign-era table</td></tr>
             <tr><td><code>generator.js</code></td><td>Pure <code>buildEpiDoc(data)</code> serializer — runs in browser and Node</td></tr>
             <tr><td><code>app.js</code></td><td>Schema-driven form, state, live preview</td></tr>
@@ -152,7 +211,11 @@
             <tr><td><code>favorites.html</code></td><td>Personal saved comparisons</td></tr>
             <tr><td><code>bookmarks.js</code></td><td>Saved-comparison store (<code>localStorage</code>) shared by the catalog, viewer, and Bookmarks page</td></tr>
             <tr><td><code>modal.js</code></td><td>Shared workflow modal (injected into every page)</td></tr>
-            <tr><td><code>records/</code></td><td>Contributed EpiDoc XML files (merged pull requests)</td></tr>
+            <tr><td><code>cite-resolve.js</code></td><td>Turns a citekey plus a locus into links, one per source, with the rights of each respected</td></tr>
+            <tr><td><code>cite-view.js</code></td><td>Renders those links beside a record’s citations</td></tr>
+            <tr><td><code>book-entities.js</code></td><td>The index of what the digitised volumes document, matched against a record’s title</td></tr>
+            <tr><td><code>digitised-books.json</code>, <code>book-entities.json</code></td><td>Built by the harvest in <code>epiwen-data-public</code> and copied here; outputs, not sources</td></tr>
+            <tr><td><code>corpus/</code></td><td>The workshop corpus, loaded without a token so the app shows something before anyone signs in</td></tr>
           </tbody>
         </table>
       </section>

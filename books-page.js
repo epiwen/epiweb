@@ -144,21 +144,26 @@
   // does not need it.
   function entityBox() {
     var q = el("bx-q").value.trim(), kind = el("bx-kind").value;
-    var headOnly = el("bx-head").checked, out = el("bx-out");
+    var headOnly = el("bx-head").checked, handOnly = el("bx-hand").checked;
+    var out = el("bx-out");
     if (!window.EpiBookIndex) { out.innerHTML = '<span class="bk-zero">Index unavailable.</span>'; return; }
     out.innerHTML = '<span class="bk-zero">Loading the index\u2026</span>';
     window.EpiBookIndex.load().then(function () {
-      var r = window.EpiBookIndex.search(q, kind, 400);
+      var r = window.EpiBookIndex.search(q, kind, 400, handOnly);
       var rows = headOnly ? r.rows.filter(function (m) { return m.heading; }) : r.rows;
       if (!rows.length) {
         out.innerHTML = '<span class="bk-zero">' +
-          (r.total ? "No name of that kind matches." : "No name matches \u201c" + esc(q) + "\u201d.") +
+          (handOnly ? "No leaf read by hand matches."
+           : r.total ? "No name of that kind matches."
+           : "No name matches \u201c" + esc(q) + "\u201d.") +
           "</span>";
         return;
       }
       var shown = rows.slice(0, 60);
-      out.innerHTML = '<p class="bk-sub">' + n(r.total) + " name" + (r.total === 1 ? "" : "s") +
-        " match" + (r.total === 1 ? "es" : "") +
+      out.innerHTML = '<p class="bk-sub">' +
+        (handOnly ? n(r.total) + (r.total === 1 ? " leaf" : " leaves") + " read by hand"
+                  : n(r.total) + " name" + (r.total === 1 ? "" : "s") +
+                    " match" + (r.total === 1 ? "es" : "")) +
         (headOnly ? ", " + n(rows.length) + " of them headings" : "") +
         (shown.length < rows.length ? "; showing the first " + shown.length : "") + ".</p>" +
         '<ul class="bx-list">' + shown.map(window.EpiBookIndex.matchHtml).join("") + "</ul>";
@@ -171,6 +176,7 @@
     el("bx-q").addEventListener("keydown", function (e) { if (e.key === "Enter") entityBox(); });
     el("bx-kind").addEventListener("change", entityBox);
     el("bx-head").addEventListener("change", entityBox);
+    el("bx-hand").addEventListener("change", entityBox);
     el("bk-loc").addEventListener("keydown", function (e) { if (e.key === "Enter") resolveBox(); });
     el("bk-key").addEventListener("keydown", function (e) { if (e.key === "Enter") resolveBox(); });
 

@@ -26,6 +26,10 @@
       .bk-try h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 0 0 .5rem; }
       .bk-try-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
       .bk-try input { font: inherit; font-size: .85rem; padding: .25rem .4rem; }
+      /* Each tick-box stays beside its own words: the row wraps, and without
+         this a narrow window separates a box from the label it belongs to. */
+      .bk-try-row label { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+      .bk-try-row label input { margin: 0; }
       .bk-out { margin-top: .6rem; min-height: 1.4em; }
     </style>
   </head>
@@ -106,7 +110,8 @@
         compendium, is the plainest case: its OCR is noise, and the leaf number is printed in
         the fold, which the scans cut off. Single leaves found by reading them are recorded by
         hand instead, and they appear below under <em>what these volumes document</em>, badged
-        <em>read by hand</em>.</p>
+        <em>read by hand</em>. Tick that box with an empty search box to list them all. The
+        <a href="about.html">About page</a> describes the three ways in.</p>
 
       <div class="bk-try">
         <h2>Try a citation</h2>
@@ -124,7 +129,10 @@
           ending at a classifying word (碑, 銘, 造像, 寺, 窟, 塔, 拓本 …), with the frame each one
           sits on. Candidates for a reader to judge, not an authority list, and not matched to the
           catalogue. A name marked <em>heading</em> is one the book prints its section bullet
-          before, so the volume treats that monument rather than mentioning it.</p>
+          before, so the volume treats that monument rather than mentioning it. <em>Read by
+          hand</em> keeps only the leaves someone opened and read, which is how the woodcuts
+          in works with no concordance are reached; leave the search box empty to see them
+          all.</p>
         <div class="bk-try-row">
           <input id="bx-q" placeholder="a name, e.g. 孔廟 or 大智禪師碑" size="26" />
           <select id="bx-kind">
@@ -134,6 +142,7 @@
             <option value="r">rubbings</option>
           </select>
           <label class="bk-zero"><input type="checkbox" id="bx-head" /> headings only</label>
+          <label class="bk-zero"><input type="checkbox" id="bx-hand" /> read by hand</label>
           <button class="btn small" id="bx-go" type="button">Search</button>
         </div>
         <div class="bk-out" id="bx-out"></div>
@@ -146,8 +155,8 @@
     <script src="favorites.js?v=2"></script>
     <script src="cite-resolve.js?v=4"></script>
     <script src="cite-view.js?v=4"></script>
-    <script src="book-entities.js?v=1"></script>
-    <script src="books-page.js?v=4"></script>
+    <script src="book-entities.js?v=2"></script>
+    <script src="books-page.js?v=6"></script>
     <script src="nav.js"></script>
   </body>
 </html>

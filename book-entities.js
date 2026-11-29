@@ -32,7 +32,8 @@
  *   lookup(title)     -> [match], best first; [] before load() resolves
  *   host(title)       -> the placeholder section, carrying its own title
  *   fill(scope)       -> load, then render into any placeholder inside scope
- *   search(q, kind)   -> plain substring browsing over the names
+ *   search(q, kind, limit, handOnly)
+ *                     -> plain substring browsing over the names
  *   data()            -> the raw file, for the browser on books.html
  */
 (function (w) {
@@ -198,13 +199,17 @@
   }
 
   // A plain substring search over the names, for browsing rather than matching
-  // a record: any query length, and the kind may be narrowed.
-  function search(q, kind, limit) {
+  // a record: any query length, and the kind may be narrowed. `handOnly` keeps
+  // the leaves someone opened and read, which is the only way to see them as a
+  // set: there are few of them, they are the best evidence in the index, and
+  // with an empty query they are what comes back.
+  function search(q, kind, limit, handOnly) {
     if (!state) return { total: 0, rows: [] };
     var needle = han(q || ""), out = [], i;
     for (i = 0; i < state.file.entities.length; i++) {
       var e = state.file.entities[i];
       if (kind && e.k !== kind) continue;
+      if (handOnly && e.src !== "anchor") continue;
       if (needle) {
         // An anchor's aliases are searched too, or a name the catalogue uses
         // would not find the leaf someone read under the book's own spelling.
