@@ -159,7 +159,10 @@
           "</span>";
         return;
       }
-      var shown = rows.slice(0, 60);
+      // The hand-read set is deliberately small and is meant to be read whole,
+      // since together it is a volume's table of contents. Cutting it at sixty
+      // would defeat that, so only the OCR candidates are capped.
+      var shown = rows.slice(0, handOnly ? 400 : 60);
       out.innerHTML = '<p class="bk-sub">' +
         (handOnly ? n(r.total) + (r.total === 1 ? " leaf" : " leaves") + " read by hand"
                   : n(r.total) + " name" + (r.total === 1 ? "" : "s") +
