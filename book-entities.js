@@ -222,6 +222,14 @@
       out.push(e);
     }
     out.sort(function (a, b) {
+      // Hand-read leaves sort in leaf order, because read together they are a
+      // volume's table of contents and an alphabet would scramble it. Everything
+      // else sorts by how much the index knows about it.
+      var aa = a.src === "anchor", ba = b.src === "anchor";
+      if (aa && ba) {
+        return (a.v[0][0] - b.v[0][0]) || (a.v[0][1][0] - b.v[0][1][0]);
+      }
+      if (aa !== ba) return aa ? -1 : 1;
       return (b.h - a.h) || (b.v.length - a.v.length) || (b.m - a.m) || a.n.localeCompare(b.n);
     });
     return {
