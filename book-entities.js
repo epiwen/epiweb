@@ -39,8 +39,9 @@
 (function (w) {
   "use strict";
 
-  var URL_JSON = "book-entities.json?v=1";
+  var URL_JSON = "book-entities.json?v=2";
   var MIN_GRAM = 4;          // shortest run that may propose a candidate
+  var MIN_SHORT = 3;         // shortest whole name kept in the exact short map
   var MIN_SHARE = 5;         // shortest shared run that may be reported as one
   var MAX_SHOW = 10;
 
@@ -82,8 +83,16 @@
     return best;
   }
 
+  // A three-character name produces no four-gram, so the gram index cannot see
+  // it at all. That is not a rare case: the catalogue titles real steles 受禪表
+  // and 孔羨碑, and forty-one of the hand-read anchors' aliases are short names
+  // of exactly that shape (石門頌, 郙閣頌, 婁壽碑 …). They go in a second, exact
+  // map, which the lookup consults for a short query and for every three-
+  // character run of a long one. Two characters are deliberately not indexed:
+  // 孔廟 or 石闕 would pull in half the register.
   function index(file) {
-    var g = Object.create(null), byName = Object.create(null), i, j, k, n, gs;
+    var g = Object.create(null), byName = Object.create(null),
+        short = Object.create(null), i, j, k, n, gs;
     for (i = 0; i < file.entities.length; i++) {
       var e = file.entities[i];
       e._h = han(e.n);
@@ -94,6 +103,11 @@
       for (n = 0; n < (e.a || []).length; n++) e._hs.push(han(e.a[n]));
       byName[e.n] = e;
       for (n = 0; n < e._hs.length; n++) {
+        if (e._hs[n].length >= MIN_SHORT && e._hs[n].length < MIN_GRAM) {
+          k = e._hs[n];
+          if (!short[k]) short[k] = [];
+          if (short[k][short[k].length - 1] !== i) short[k].push(i);
+        }
         gs = grams(e._hs[n], MIN_GRAM);
         for (j = 0; j < gs.length; j++) {
           k = gs[j];
@@ -102,7 +116,7 @@
         }
       }
     }
-    return { file: file, grams: g, byName: byName };
+    return { file: file, grams: g, byName: byName, short: short };
   }
 
   function load() {
@@ -148,12 +162,25 @@
   function lookup(title) {
     if (!state) return [];
     var q = han(title);
-    if (q.length < MIN_GRAM) return [];
+    if (q.length < MIN_SHORT) return [];
     var seen = Object.create(null), cand = [], gs = grams(q, MIN_GRAM), i, j, list;
     for (i = 0; i < gs.length; i++) {
       list = state.grams[gs[i]];
       if (!list) continue;
       for (j = 0; j < list.length; j++) if (!seen[list[j]]) { seen[list[j]] = 1; cand.push(list[j]); }
+    }
+    // Short names and short aliases live outside the gram index, so every run
+    // of two or three characters in the query is looked up there as well. The
+    // scoring below is unchanged: a candidate found this way still has to be
+    // equal to, contain, or be contained in the query to count.
+    var sn, slen, sub;
+    for (slen = MIN_SHORT; slen < MIN_GRAM; slen++) {
+      for (sn = 0; sn + slen <= q.length; sn++) {
+        sub = q.substr(sn, slen);
+        list = state.short[sub];
+        if (!list) continue;
+        for (j = 0; j < list.length; j++) if (!seen[list[j]]) { seen[list[j]] = 1; cand.push(list[j]); }
+      }
     }
     // An exact title is not necessarily a four-gram candidate of itself when it
     // is shorter, so it is looked up directly as well.
@@ -247,7 +274,7 @@
 
   function host(title) {
     var q = han(title || "");
-    if (q.length < MIN_GRAM) return "";
+    if (q.length < MIN_SHORT) return "";
     return '<section class="hp-section bx-host" data-title="' + esc(title) + '"></section>';
   }
 
