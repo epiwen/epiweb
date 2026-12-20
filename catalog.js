@@ -960,7 +960,28 @@
     });
   }
 
+  // Below 820px the preview pane is hidden beside the list, so a selection
+  // opens it as a full-screen panel instead, with a Close button and Escape.
+  var NARROW = window.matchMedia("(max-width: 820px)");
+  var narrowReturnFocus = null;
+  function openNarrowPreview() {
+    var panel = document.getElementById("cat-preview-panel");
+    if (!panel || !NARROW.matches || panel.classList.contains("is-open")) return;
+    narrowReturnFocus = document.activeElement;
+    panel.classList.add("is-open");
+    var close = document.getElementById("preview-close");
+    if (close) close.focus();
+  }
+  function closeNarrowPreview() {
+    var panel = document.getElementById("cat-preview-panel");
+    if (!panel || !panel.classList.contains("is-open")) return;
+    panel.classList.remove("is-open");
+    if (narrowReturnFocus && document.contains(narrowReturnFocus)) narrowReturnFocus.focus();
+    narrowReturnFocus = null;
+  }
+
   function clearPreview() {
+    closeNarrowPreview();
     if (selectedItem) selectedItem.classList.remove("selected");
     selectedItem = null;
     document.getElementById("preview-title").textContent = "Select a record to preview";
@@ -979,6 +1000,7 @@
     if (item) item.classList.add("selected");
 
     document.getElementById("preview-title").textContent = rec.name;
+    openNarrowPreview();
     document.getElementById("preview-copy").style.display = "";
     document.getElementById("cat-view-toggle").style.display = "";
     var pd = document.getElementById("preview-delete");
@@ -1119,6 +1141,7 @@
 
     var label = part.head || part.subtype || ("Text " + (pIdx + 1));
     document.getElementById("preview-title").textContent = label + " · " + rec.name;
+    openNarrowPreview();
     document.getElementById("preview-copy").style.display = "";
     document.getElementById("cat-view-toggle").style.display = "";
     var pd = document.getElementById("preview-delete");
@@ -1253,6 +1276,16 @@
     }
   }
 
+  // Make a clickable row reachable and operable from the keyboard. Keys that
+  // come from a control inside the row (the compare button) are left alone.
+  function keyActivate(el, open) {
+    el.setAttribute("tabindex", "0");
+    el.addEventListener("keydown", function (e) {
+      if (e.target !== el) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); open(); }
+    });
+  }
+
   function setCatView(mode) {
     var htmlPane = document.getElementById("cat-html-view");
     var xmlPane  = document.getElementById("cat-xml-view");
@@ -1260,6 +1293,7 @@
     xmlPane.style.display  = mode === "xml"  ? "" : "none";
     Array.prototype.forEach.call(document.querySelectorAll(".cat-view-btn"), function (b) {
       b.classList.toggle("active", b.dataset.view === mode);
+      b.setAttribute("aria-pressed", b.dataset.view === mode ? "true" : "false");
     });
   }
 
@@ -1638,15 +1672,18 @@
       li.className = "catalog-rubbing";
       var hasImg = rub.images && rub.images.length;
       li.innerHTML =
-        '<span class="rub-icon" title="' + (hasImg ? "has image" : "metadata only") + '">' +
+        '<span class="rub-icon" aria-hidden="true" title="' + (hasImg ? "has image" : "metadata only") + '">' +
           (hasImg ? "🖼" : "🔎") + '</span>' +
+        '<span class="visually-hidden">' + (hasImg ? "Has image: " : "Metadata only: ") + '</span>' +
         '<span class="rub-title">' + esc(rub.titleEn || rub.name) + '</span>' +
         '<span class="rub-src">' + esc(rubbingSourceLabel(rub)) +
           (rub.provider ? ' <span class="rub-prov-flag">via aggregator</span>' : '') + '</span>' +
         (rub.manifest ? '<button class="rub-cmp' + (compareHas(rub.manifest) ? " on" : "") +
-          '" type="button" title="add to side-by-side comparison">' +
+          '" type="button" title="add to side-by-side comparison" aria-label="Add to side-by-side comparison"' +
+              ' aria-pressed="' + (compareHas(rub.manifest) ? "true" : "false") + '">' +
           (compareHas(rub.manifest) ? "✓" : "⊕") + '</button>' : '');
       li.addEventListener("click", function (e) { e.stopPropagation(); showPreview(rub, item); });
+      keyActivate(li, function () { showPreview(rub, item); });
       if (rub.manifest) {
         var cb = li.querySelector(".rub-cmp");
         cb.addEventListener("click", function (e) {
@@ -1654,6 +1691,7 @@
           compareToggle(rub.manifest);
           cb.classList.toggle("on", compareHas(rub.manifest));
           cb.textContent = compareHas(rub.manifest) ? "✓" : "⊕";
+          cb.setAttribute("aria-pressed", compareHas(rub.manifest) ? "true" : "false");
         });
       }
       ul.appendChild(li);
@@ -2086,13 +2124,16 @@
         groups[k].forEach(function (rub) {
           var li = document.createElement("li"); li.className = "catalog-rubbing selectable";
           var hasImg = rub.images && rub.images.length;
-          li.innerHTML = '<span class="rub-icon">' + (hasImg ? "🖼" : "🔎") + '</span>' +
+          li.innerHTML = '<span class="rub-icon" aria-hidden="true">' + (hasImg ? "🖼" : "🔎") + '</span>' +
+            '<span class="visually-hidden">' + (hasImg ? "Has image: " : "Metadata only: ") + '</span>' +
             '<span class="rub-title">' + esc(rub.titleEn || rub.name) + '</span>' +
             '<span class="rub-src">' + esc(rubbingSourceLabel(rub)) + '</span>' +
             (rub.manifest ? '<button class="rub-cmp' + (compareHas(rub.manifest) ? " on" : "") +
-              '" type="button" title="add to side-by-side comparison">' +
+              '" type="button" title="add to side-by-side comparison" aria-label="Add to side-by-side comparison"' +
+              ' aria-pressed="' + (compareHas(rub.manifest) ? "true" : "false") + '">' +
               (compareHas(rub.manifest) ? "✓" : "⊕") + '</button>' : '');
           li.addEventListener("click", function () { showPreview(rub, g); });
+          keyActivate(li, function () { showPreview(rub, g); });
           if (rub.manifest) {
             var cb = li.querySelector(".rub-cmp");
             cb.addEventListener("click", function (e) {
@@ -2100,6 +2141,7 @@
               compareToggle(rub.manifest);
               cb.classList.toggle("on", compareHas(rub.manifest));
               cb.textContent = compareHas(rub.manifest) ? "✓" : "⊕";
+              cb.setAttribute("aria-pressed", compareHas(rub.manifest) ? "true" : "false");
             });
           }
           ul.appendChild(li);
@@ -2233,6 +2275,13 @@
       btn.addEventListener("click", function () { setCatView(btn.dataset.view); });
     });
 
+    var pclose = document.getElementById("preview-close");
+    if (pclose) pclose.addEventListener("click", closeNarrowPreview);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !document.querySelector(".nav-group.open")) closeNarrowPreview();
+    });
+    NARROW.addEventListener("change", function (e) { if (!e.matches) closeNarrowPreview(); });
+
     // SPA nav — catalog tab links switch view without a full reload
     Array.prototype.forEach.call(document.querySelectorAll(".sitenav-link[data-tab]"), function (link) {
       link.addEventListener("click", function (e) {
@@ -2261,6 +2310,7 @@
       function paintVmode() {
         Array.prototype.forEach.call(vmode.querySelectorAll("button"), function (b) {
           b.classList.toggle("active", b.dataset.mode === catView);
+          b.setAttribute("aria-pressed", b.dataset.mode === catView ? "true" : "false");
         });
       }
       paintVmode();

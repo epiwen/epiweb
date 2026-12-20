@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Epiwen · Map</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
     <!-- Leaflet (vendored locally — no CDN, no build step) -->
     <link rel="stylesheet" href="leaflet/leaflet.css" />
     <link rel="stylesheet" href="leaflet/MarkerCluster.css" />
@@ -178,7 +178,7 @@
             </div>
           </div>
         </nav>
-      <div class="topbar-end"><a href="bookmarks.html" class="topbar-icon" title="Bookmarks">🔖</a><button onclick="EpiAuth.signOut()" class="btn small">Sign out</button></div>
+      <div class="topbar-end"><a href="bookmarks.html" class="topbar-icon" title="Bookmarks" aria-label="Bookmarks"><span aria-hidden="true">🔖</span></a><button onclick="EpiAuth.signOut()" class="btn small">Sign out</button></div>
     </header>
 
     <div style="position:relative">
@@ -190,6 +190,6 @@
     <script src="leaflet/leaflet.js"></script>
     <script src="leaflet/leaflet.markercluster.js"></script>
     <script src="map.js?v=4"></script>
-    <script src="nav.js"></script>
+    <script src="nav.js?v=2"></script>
   </body>
 </html>
