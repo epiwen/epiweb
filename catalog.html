@@ -135,6 +135,13 @@
         <a href="catalog.html?tab=rubbings" class="sitenav-link" data-tab="rubbings">Rubbings</a>
       </nav>
     </div>
+    <script>
+      (function () {
+        var T = { objects: ["Objects", "器物"], inscriptions: ["Inscriptions", "銘文"], rubbings: ["Rubbings", "拓本"] };
+        var t = T[new URLSearchParams(location.search).get("tab")];
+        if (t) document.getElementById("cat-page-title").innerHTML = t[0] + ' <span class="cn" lang="zh-Hant">' + t[1] + "</span>";
+      })();
+    </script>
 
     <div id="collections-bar" class="collections-bar" style="display:none"></div>
 

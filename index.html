@@ -129,6 +129,7 @@
         display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
         background: #e8ebef; filter: grayscale(1) contrast(1.05);
       }
+      .tile-small.tile-plain img { filter: none; }
       .tile-small .tile-body { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.9rem 0.8rem; }
       .tile-small .tile-label { font-size: 1.1rem; }
       .tile-small .tile-desc  { font-size: 0.85rem; }
@@ -137,6 +138,7 @@
       @media (prefers-reduced-motion: no-preference) {
         .tile-feature, .tile-small, .tile-feature img, .tile-small img { transition: border-color 0.15s, background 0.15s, filter 0.3s; }
         .tile-feature:hover img, .tile-small:hover img { filter: grayscale(0.4) contrast(1.05); }
+        .tile-small.tile-plain:hover img { filter: none; }
       }
 
       /* ── Recent changes ─────────────────────────────────────── */
@@ -294,13 +296,13 @@
           </a>
         </div>
         <nav class="tiles-small" aria-label="More of the platform">
-          <a class="tile-small" href="map.html"><img src="img/landing/shicong.jpg" alt="" width="600" height="400" loading="lazy" decoding="async" /><span class="tile-body"><span class="tile-label">Map <span class="cn" lang="zh-Hant">地圖</span></span><span class="tile-desc">Sites and locations</span></span></a>
+          <a class="tile-small tile-plain" href="map.html"><img src="img/landing/map.jpg" alt="" width="600" height="400" loading="lazy" decoding="async" /><span class="tile-body"><span class="tile-label">Map <span class="cn" lang="zh-Hant">地圖</span></span><span class="tile-desc">Sites and locations</span></span></a>
           <a class="tile-small" href="sites.html"><img src="img/landing/wahuanggong.jpg" alt="" width="600" height="400" loading="lazy" decoding="async" /><span class="tile-body"><span class="tile-label">Sites <span class="cn" lang="zh-Hant">遺址</span></span><span class="tile-desc">Temple and cliff complexes</span></span></a>
           <a class="tile-small" href="authorities.html"><img src="img/landing/huangyi.jpg" alt="" width="600" height="400" loading="lazy" decoding="async" /><span class="tile-body"><span class="tile-label">Authorities <span class="cn" lang="zh-Hant">規範</span></span><span class="tile-desc">Persons, institutions, places</span></span></a>
-          <a class="tile-small" href="bibliography.html"><img src="img/landing/zhaocheng.jpg" alt="" width="600" height="400" loading="lazy" decoding="async" /><span class="tile-body"><span class="tile-label">Bibliography <span class="cn" lang="zh-Hant">書目</span></span><span class="tile-desc">Primary and secondary</span></span></a>
-          <a class="tile-small" href="docs.html"><img src="img/landing/langyatai.jpg" alt="" width="600" height="400" loading="lazy" decoding="async" /><span class="tile-body"><span class="tile-label">Docs <span class="cn" lang="zh-Hant">文檔</span></span><span class="tile-desc">Data model and guides</span></span></a>
+          <a class="tile-small" href="bibliography.html"><img src="img/landing/siku-ntu.jpg" alt="" width="600" height="400" loading="lazy" decoding="async" /><span class="tile-body"><span class="tile-label">Bibliography <span class="cn" lang="zh-Hant">書目</span></span><span class="tile-desc">Primary and secondary</span></span></a>
+          <a class="tile-small tile-plain" href="docs.html"><img src="img/landing/epidoc-xml.jpg" alt="" width="600" height="400" loading="lazy" decoding="async" /><span class="tile-body"><span class="tile-label">Docs <span class="cn" lang="zh-Hant">文檔</span></span><span class="tile-desc">Data model and guides</span></span></a>
         </nav>
-        <p class="lp-credits">Images: inscribed cliff at Jiuri shan, Quanzhou, by Zhangzhugang, <a href="https://commons.wikimedia.org/wiki/File:Quanzhou_Jiuri_Shan_20120301-06.jpg">Wikimedia Commons</a>, CC BY-SA 4.0. 大唐中興頌 at Wuxi, Qiyang, by 松照庵, <a href="https://commons.wikimedia.org/wiki/File:大曆六年（771）大唐中興頌.jpg">Wikimedia Commons</a>, CC BY-SA 4.0. Rubbing of the Shuiniushan sutra, Harvard-Yenching Library, open access. <a href="https://commons.wikimedia.org/wiki/File:20250806_Cliff_inscriptions_of_Shicong_River_01.jpg">Shicong river cliffs, Dengfeng</a> and <a href="https://commons.wikimedia.org/wiki/File:20260816_Wahuang_Gong_05.jpg">Wahuang gong, Shexian</a>, by Windmemories, Wikimedia Commons, CC BY-SA 4.0. Huang Yi, 嵩洛訪碑圖, Palace Museum, <a href="https://commons.wikimedia.org/wiki/File:黄易嵩洛访碑图册.jpg">public domain</a>. Frontispiece of the 趙城金藏, National Library of China, <a href="https://commons.wikimedia.org/wiki/File:Zhaochengjinzang.png">public domain</a>. Qing rubbing of the 琅琊臺刻石, <a href="https://commons.wikimedia.org/wiki/File:琅琊台刻石拓片.jpg">public domain</a>. Images reduced in size and shown in greyscale.</p>
+        <p class="lp-credits">Images: inscribed cliff at Jiuri shan, Quanzhou, by Zhangzhugang, <a href="https://commons.wikimedia.org/wiki/File:Quanzhou_Jiuri_Shan_20120301-06.jpg">Wikimedia Commons</a>, CC BY-SA 4.0. 大唐中興頌 at Wuxi, Qiyang, by 松照庵, <a href="https://commons.wikimedia.org/wiki/File:大曆六年（771）大唐中興頌.jpg">Wikimedia Commons</a>, CC BY-SA 4.0. Rubbing of the Shuiniushan sutra, Harvard-Yenching Library, open access. <a href="https://commons.wikimedia.org/wiki/File:20260816_Wahuang_Gong_05.jpg">Wahuang gong, Shexian</a>, by Windmemories, Wikimedia Commons, CC BY-SA 4.0. Huang Yi, 嵩洛訪碑圖, Palace Museum, <a href="https://commons.wikimedia.org/wiki/File:黄易嵩洛访碑图册.jpg">public domain</a>. The 四庫全書 in the National Taiwan University Library, by Olaf8940, <a href="https://commons.wikimedia.org/wiki/File:Siku_Quanshu_in_the_National_Taiwan_University_Library.jpg">Wikimedia Commons</a>, CC BY-SA 4.0. Map: this site's map page on <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> data, © OpenStreetMap contributors. Docs: an EpiDoc record from the catalogue. Photographs reduced in size and shown in greyscale.</p>
       </section>
 
       <section class="lp-section lp-changes" aria-labelledby="changes-title">
