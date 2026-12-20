@@ -565,7 +565,7 @@ textarea.mono { font-family: "SF Mono", Menlo, monospace; }
 }
 .catalog-rubbing:hover { background: #fdf6f6; border-left-color: var(--accent); }
 .catalog-rubbing .rub-icon { flex: 0 0 auto; }
-.catalog-rubbing .rub-title { flex: 1 1 auto; color: var(--ink); min-width: 0; }
+.catalog-rubbing .rub-title { flex: 1 1 auto; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
 .catalog-rubbing .rub-src { flex: 0 0 auto; font-size: 0.72rem; color: var(--muted); }
 .rub-prov-flag {
   font-size: 0.64rem; font-weight: 600; color: #953800;
@@ -1005,6 +1005,14 @@ summary:focus-visible {
   /* The menu bar wraps instead of widening the page past the screen. */
   .sitenav { flex-wrap: wrap; row-gap: 0.25rem; min-width: 0; }
   .nav-pipe { display: none; }
+  /* Rubbing rows: the source label moves to its own line under the title,
+     the compare button stays at the end of the first line. */
+  .catalog-rubbing { flex-wrap: wrap; row-gap: 0.1rem; }
+  .catalog-rubbing .rub-cmp { order: 2; }
+  .catalog-rubbing .rub-src {
+    order: 3; flex: 1 0 100%; min-width: 0;
+    padding-left: 1.6rem; overflow-wrap: anywhere;
+  }
 }
 
 .visually-hidden {
