@@ -920,6 +920,12 @@
     return null;
   }
 
+  // Writing (edit, new, delete) needs a signed-in session; guests only browse.
+  function canWrite() {
+    return !!(window.EpiAuth && EpiAuth.isSignedIn && EpiAuth.isSignedIn());
+  }
+  var DELETE_LABEL = '<span aria-hidden="true">🗑</span> Delete';
+
   function askDelete() {
     if (window.EpiModal && EpiModal.confirm) {
       return EpiModal.confirm({
@@ -932,6 +938,7 @@
   }
 
   function deleteRecord(rec) {
+    if (!canWrite()) { toast("Sign in to delete records.", true); return; }
     var loc = recordLocation(rec);
     if (!loc) { toast("Can’t locate this record’s file.", true); return; }
     if (!EpiCollections.deleteFile) { toast("Delete unavailable.", true); return; }
@@ -956,7 +963,7 @@
           var m = e && e.message || "error";
           toast("Delete failed: " + m + (/403|forbidden|permission/i.test(m) ? " — token needs write access to " + loc.repo : ""), true);
         })
-        .then(function () { if (btn) { btn.disabled = false; btn.textContent = "🗑 Delete"; } });
+        .then(function () { if (btn) { btn.disabled = false; btn.innerHTML = DELETE_LABEL; } });
     });
   }
 
@@ -1004,7 +1011,7 @@
     document.getElementById("preview-copy").style.display = "";
     document.getElementById("cat-view-toggle").style.display = "";
     var pd = document.getElementById("preview-delete");
-    if (pd) { pd.style.display = recordLocation(rec) ? "" : "none"; pd.onclick = function () { deleteRecord(rec); }; }
+    if (pd) { pd.style.display = canWrite() && recordLocation(rec) ? "" : "none"; pd.onclick = function () { deleteRecord(rec); }; }
 
     var view = document.getElementById("cat-html-view");
 
@@ -1357,6 +1364,7 @@
     editBtn.type = "button"; editBtn.className = "btn small primary";
     editBtn.textContent = "Edit";
     editBtn.addEventListener("click", function (e) { e.stopPropagation(); ensureFullRecord(rec).then(function () { openInEditor(rec); }); });
+    if (!canWrite()) editBtn.style.display = "none";
 
     actions.appendChild(copyBtn);
     actions.appendChild(editBtn);
@@ -1807,15 +1815,17 @@
     editBtn.type = "button"; editBtn.className = "btn small primary";
     editBtn.textContent = "Edit";
     editBtn.addEventListener("click", function (e) { e.stopPropagation(); ensureFullRecord(rec).then(function () { openInRubbingEditor(rec); }); });
+    if (!canWrite()) editBtn.style.display = "none";
 
     var delBtn = document.createElement("button");
     delBtn.type = "button"; delBtn.className = "btn small btn-danger";
-    delBtn.textContent = "🗑"; delBtn.title = "Delete this rubbing's file from GitHub";
+    delBtn.innerHTML = '<span aria-hidden="true">🗑</span>'; delBtn.title = "Delete this rubbing's file from GitHub";
+    delBtn.setAttribute("aria-label", "Delete this rubbing's file from GitHub");
     delBtn.addEventListener("click", function (e) { e.stopPropagation(); deleteRecord(rec); });
 
     actions.appendChild(copyBtn);
     actions.appendChild(editBtn);
-    if (recordLocation(rec)) actions.appendChild(delBtn);
+    if (canWrite() && recordLocation(rec)) actions.appendChild(delBtn);
     row.appendChild(info);
     row.appendChild(actions);
     item.appendChild(row);
@@ -1884,6 +1894,7 @@
       else if (tab === "inscriptions") { addBtn.href = "editor.html";        addBtn.style.display = ""; }
       else if (tab === "rubbings")     { addBtn.href = "rubbing.html";       addBtn.style.display = ""; }
       else                             { addBtn.style.display = "none"; }
+      if (!canWrite()) addBtn.style.display = "none";
     }
 
     // Reset search and preview when switching tabs

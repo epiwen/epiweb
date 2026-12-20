@@ -71,6 +71,13 @@
 })();
 
 window.EpiAuth = {
+  /* True only for a live session: the same test the page gate above uses
+     (a stored username, not "guest", confirmed in sessionStorage). A token
+     left in localStorage after "Sign out" does not count. */
+  isSignedIn: function () {
+    var u = localStorage.getItem("epiwen_gh_username");
+    return !!u && u !== "guest" && sessionStorage.getItem("epiwen_authed") === u;
+  },
   getUser: function () {
     return {
       username: localStorage.getItem("epiwen_gh_username") || "",
