@@ -3,98 +3,177 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Epiwen</title>
+    <title>Corpus Inscriptionum Sinicarum</title>
     <link rel="stylesheet" href="styles.css?v=8" />
     <script src="auth.js?v=5"></script>
     <script src="changelog.js"></script>
     <style>
-      .landing-hero {
-        padding: 3.2rem 2.5rem 2.2rem;
-        max-width: 680px;
-        margin: 0 auto;
+      /* Start page: "editorial archive". The stone is the first thing you see:
+         the title characters of the Shuiniushan stele, served over IIIF by
+         Harvard Library (open access), on an ink-dark band. Paper tone,
+         seal red, serif type for Latin and Chinese; no webfonts. */
+      :root {
+        --paper: #ffffff;
+        --paper-line: #dde1e6;
+        --ink-band: #141b24;
+        --ink-soft: #4f5966;          /* 7.0:1 on --paper */
+        --band-text: #f4f6f8;
+        --band-muted: #b9c2cd;        /* 10:1 on --ink-band */
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti TC",
+                 "Source Han Serif TC", "Noto Serif CJK TC", "Songti SC", serif;
       }
-      .landing-title {
-        font-size: 2rem; font-weight: 700; margin: 0 0 .55rem;
-        color: var(--text, #222); letter-spacing: -.01em;
-      }
-      .landing-sub {
-        font-size: .93rem; color: var(--text-muted, #555); line-height: 1.75;
-        max-width: 580px; margin: 0;
-      }
-      .landing-nav {
-        padding: 0 2.5rem 1.8rem;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-        gap: .5rem;
-        max-width: 860px;
-        margin: 0 auto;
-      }
-      .lnav-link {
-        display: flex; align-items: baseline; gap: .55rem;
-        padding: .55rem .75rem; border-radius: 7px;
-        text-decoration: none; color: var(--text, #222);
-        border: 1px solid var(--border, #e4e4e4);
-        transition: border-color .12s, background .12s;
-      }
-      .lnav-link:hover {
-        border-color: var(--accent, #c0392b);
-        background: var(--bg-subtle, #faf8f8);
-      }
-      .lnav-icon { font-size: .78rem; opacity: .45; flex: 0 0 auto; }
-      .lnav-label { font-size: .86rem; font-weight: 600; }
-      .lnav-hint { font-size: .74rem; color: var(--text-muted, #888); }
+      body.landing { background: var(--paper); }
+      .landing main { display: block; }
 
-      /* Recent-changes widget */
-      .log-widget { padding: 0 2.5rem 3rem; max-width: 860px; margin: 0 auto; }
-      .log-widget-head {
-        display: flex; align-items: baseline; justify-content: space-between;
-        padding-bottom: .4rem; margin-bottom: .2rem;
-        border-bottom: 1px solid var(--border, #e4e4e4);
+      /* ── Hero ───────────────────────────────────────────────── */
+      .hero {
+        background: var(--ink-band); color: var(--band-text);
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        min-height: 26rem;
       }
-      .log-widget-title {
-        font-size: .72rem; font-weight: 700; letter-spacing: .07em;
-        text-transform: uppercase; color: var(--text-muted, #999);
+      .hero-text {
+        padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+        display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;
+        max-width: 40rem;
       }
-      .log-widget-more {
-        font-size: .76rem; color: var(--accent, #c0392b);
-        text-decoration: none;
+      .hero-eyebrow {
+        font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--band-muted); margin: 0;
       }
-      .log-widget-more:hover { text-decoration: underline; }
+      .hero-eyebrow .cn { letter-spacing: 0.3em; text-transform: none; }
+      .hero-title {
+        font-family: var(--serif); font-weight: 600; margin: 0;
+        font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.08; letter-spacing: -0.01em;
+      }
+      .hero-lead {
+        font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+        line-height: 1.55; color: var(--band-text); margin: 0; max-width: 34rem;
+      }
+      .hero-search { display: flex; gap: 0; max-width: 32rem; margin-top: 0.4rem; }
+      .hero-search select,
+      .hero-search input {
+        font: inherit; font-size: 1rem; min-height: 48px;
+        border: 1px solid #3a4655; background: #1d2732; color: var(--band-text);
+      }
+      .hero-search select { width: auto; flex: 0 0 auto; padding: 0 0.6rem; border-radius: 6px 0 0 6px; border-right: 0; }
+      .hero-search input  { width: auto; flex: 1 1 auto; min-width: 0; padding: 0 0.9rem; border-radius: 0; }
+      .hero-search select:focus,
+      .hero-search input:focus { background: #1d2732; border-color: #3a4655; outline: none; }
+      .hero-search select:focus-visible,
+      .hero-search input:focus-visible { outline: 2px solid #e8a0a8; outline-offset: 2px; }
+      .hero-search input::placeholder { color: #a39a8a; }
+      .hero-search button {
+        font: inherit; font-size: 1rem; min-height: 48px; padding: 0 1.2rem;
+        border: 0; border-radius: 0 6px 6px 0; cursor: pointer;
+        background: var(--accent); color: #fff; font-weight: 600;
+      }
+      .hero-search button:hover { background: #8f2635; }
+      .hero-search :focus-visible { outline: 2px solid #e8a0a8; outline-offset: 2px; }
+      .hero-hint { font-size: 0.85rem; color: var(--band-muted); margin: 0; }
+      .hero-hint a { color: var(--band-text); }
+
+      .hero-figure {
+        margin: 0; position: relative; overflow: hidden;
+        background: #e8ebef url("img/landing/shuiniushan-head.jpg") center / cover no-repeat;
+      }
+      .hero-figure figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        padding: 0.6rem 0.9rem; font-size: 0.8rem; line-height: 1.4;
+        background: rgba(20, 27, 36, 0.82); color: var(--band-muted);
+      }
+      .hero-figure figcaption a { color: var(--band-text); }
+
+      /* ── Sections ───────────────────────────────────────────── */
+      .lp-section {
+        max-width: 72rem; margin: 0 auto;
+        padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem) 0;
+      }
+      .lp-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+        border-bottom: 1px solid var(--paper-line); padding-bottom: 0.6rem; margin-bottom: 1.4rem;
+      }
+      .lp-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; margin: 0; }
+      .lp-title .cn { color: var(--ink-soft); font-weight: 400; margin-left: 0.5rem; font-size: 1.2rem; }
+      .lp-more { font-size: 0.9rem; color: var(--accent); }
+
+      /* Feature tiles: a detail of the stone behind each of the three catalogues. */
+      .tiles-feature { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+      .lp-credits a { color: inherit; }
+      .lp-credits { font-size: 0.8rem; color: var(--ink-soft); margin: 0.75rem 0 1.5rem; line-height: 1.5; }
+      .tile-feature {
+        display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+        background: #f6f7f9; border: 1px solid var(--paper-line); border-radius: 10px; overflow: hidden;
+      }
+      .tile-feature img {
+        display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+        background: #e8ebef; filter: grayscale(1) contrast(1.05);
+      }
+      .tile-body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+      .tile-label { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+      .tile-label .cn { color: var(--accent); font-weight: 400; margin-left: 0.4rem; }
+      .tile-desc { font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); }
+      .tile-feature:hover { border-color: var(--accent); }
+      .tile-feature:hover .tile-label { color: var(--accent); }
+
+      /* The other modules: a quieter row of text tiles. */
+      .tiles-small {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+        gap: 0.8rem; margin-top: 1.2rem;
+      }
+      .tile-small {
+        display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px;
+        padding: 0.85rem 1rem; text-decoration: none; color: var(--ink);
+        border: 1px solid var(--paper-line); border-radius: 8px; background: transparent;
+      }
+      .tile-small .tile-label { font-size: 1.1rem; }
+      .tile-small .tile-desc  { font-size: 0.85rem; }
+      .tile-small:hover { border-color: var(--accent); background: #f6f7f9; }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .tile-feature, .tile-small, .tile-feature img { transition: border-color 0.15s, background 0.15s, filter 0.3s; }
+        .tile-feature:hover img { filter: grayscale(0.4) contrast(1.05); }
+      }
+
+      /* ── Recent changes ─────────────────────────────────────── */
+      .lp-changes { padding-bottom: 3.5rem; }
       .log-entry {
-        display: flex; align-items: center; gap: .65rem;
-        padding: .28rem 0;
-        border-bottom: 1px solid var(--border-light, #f3f3f3);
-        font-size: .8rem; min-width: 0;
+        display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; align-items: center;
+        gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--paper-line);
+        font-size: 0.92rem;
       }
-      .log-av {
-        width: 18px; height: 18px; border-radius: 50%;
-        object-fit: cover; flex: 0 0 18px;
-        background: var(--border, #e4e4e4);
-      }
+      .log-av, .log-av-init { width: 22px; height: 22px; border-radius: 50%; }
+      .log-av { object-fit: cover; background: var(--paper-line); }
       .log-av-init {
-        width: 18px; height: 18px; border-radius: 50%; flex: 0 0 18px;
-        background: var(--accent, #c0392b); color: #fff;
-        font-size: .64rem; font-weight: 700;
+        background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700;
         display: flex; align-items: center; justify-content: center;
       }
-      .log-msg {
-        flex: 1; color: var(--text, #222);
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      .log-msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .log-author { color: var(--ink-soft); }
+      .log-time { color: var(--ink-soft); text-align: right; min-width: 5.5rem; }
+      .log-sha { display: none; }
+      .log-status { padding: 0.6rem 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+      /* ── Narrow screens ─────────────────────────────────────── */
+      @media (max-width: 820px) {
+        .hero { grid-template-columns: 1fr; min-height: 0; }
+        /* The detail is about 2.2 : 1; show it whole across the width and put
+           the caption underneath instead of over the characters. */
+        .hero-figure { order: -1; background-size: 100% auto; background-position: center top; }
+        .hero-figure figcaption { position: static; margin-top: calc(100vw / 2.18); background: #221f1b; }
+        .tiles-feature { grid-template-columns: 1fr; }
+        .log-entry { grid-template-columns: 22px minmax(0, 1fr) auto; }
+        .log-author { display: none; }
       }
-      .log-author { flex: 0 0 auto; color: var(--text-muted, #999); }
-      .log-time   { flex: 0 0 68px; text-align: right; color: var(--text-muted, #bbb); }
-      .log-sha {
-        flex: 0 0 50px; text-align: right; font-family: monospace;
-        font-size: .72rem; color: var(--border, #ccc);
-        text-decoration: none;
+      @media (max-width: 480px) {
+        .hero-search { flex-wrap: wrap; }
+        .hero-search select { border-radius: 6px 6px 0 0; border-right: 1px solid #4a443b; border-bottom: 0; flex: 1 0 100%; }
+        .hero-search input  { border-radius: 0 0 0 6px; }
       }
-      .log-sha:hover { color: var(--accent, #c0392b); }
-      .log-status { padding: .6rem 0; font-size: .8rem; color: var(--text-muted, #aaa); }
     </style>
   </head>
-  <body>
+  <body class="landing">
     <header class="topbar">
-      <div class="brand"><a href="index.html" class="brand-home">Epiwen</a></div>
+      <div class="brand"><a href="index.html" class="brand-home">Corpus Inscriptionum Sinicarum</a></div>
         <nav class="sitenav">
           <div class="nav-group">
             <button class="nav-group-btn">Explore</button>
@@ -150,62 +229,83 @@
       <div class="topbar-end"><a href="bookmarks.html" class="topbar-icon" title="Bookmarks" aria-label="Bookmarks"><span aria-hidden="true">🔖</span></a><button onclick="EpiAuth.signOut()" class="btn small">Sign out</button></div>
     </header>
 
-    <div class="landing-hero">
-      <h1 class="landing-title">Epiwen</h1>
-      <p class="landing-sub">A research environment for historical inscriptions and archival documents — connecting geographic evidence, material objects, primary sources, facsimiles, source texts, and the prosopographical and bibliographic apparatus around them.</p>
-    </div>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Chinese stone inscriptions · <span class="cn" lang="zh-Hant">中國石刻</span></p>
+          <h1 class="hero-title" id="hero-title">Corpus Inscriptionum Sinicarum</h1>
+          <p class="hero-lead">A research environment for inscribed stones and their rubbings: the sites they stand at, the objects that carry them, their texts, and the people, places and books around them.</p>
+          <form class="hero-search" action="catalog.html" method="get" role="search">
+            <label for="hero-tab" class="visually-hidden">Catalogue</label>
+            <select id="hero-tab" name="tab">
+              <option value="objects">Objects</option>
+              <option value="inscriptions">Inscriptions</option>
+              <option value="rubbings">Rubbings</option>
+            </select>
+            <label for="hero-q" class="visually-hidden">Search term</label>
+            <input id="hero-q" name="q" type="search" placeholder="水牛山, Cao Quan, Northern Qi …" autocomplete="off" />
+            <button type="submit">Search</button>
+          </form>
+          <p class="hero-hint">Or start from the <a href="map.html">map of sites</a>.</p>
+        </div>
+        <figure class="hero-figure">
+          <span class="visually-hidden">Rubbing detail: the large title characters 文殊 般若 at the head of the Shuiniushan stele.</span>
+          <figcaption>
+            <span lang="zh-Hant">水牛山文殊般若經</span>, rubbing (detail).
+            Harvard-Yenching Library, open access.
+            <a href="catalog.html?tab=rubbings&amp;file=Shuiniushan_Ma_ju_r_Praj_stele_rubbing_HV3293441.xml">See the record</a>
+          </figcaption>
+        </figure>
+      </section>
 
-    <nav class="landing-nav" aria-label="Platform modules">
-      <a class="lnav-link" href="map.html">
-        <span class="lnav-icon">◎</span>
-        <span class="lnav-label">Map</span>
-        <span class="lnav-hint">sites &amp; locations</span>
-      </a>
-      <a class="lnav-link" href="sites.html">
-        <span class="lnav-icon">⬡</span>
-        <span class="lnav-label">Sites</span>
-        <span class="lnav-hint">complexes</span>
-      </a>
-      <a class="lnav-link" href="catalog.html">
-        <span class="lnav-icon">▪</span>
-        <span class="lnav-label">Objects</span>
-        <span class="lnav-hint">material bearers</span>
-      </a>
-      <a class="lnav-link" href="catalog.html?tab=inscriptions">
-        <span class="lnav-icon">≡</span>
-        <span class="lnav-label">Inscriptions</span>
-        <span class="lnav-hint">primary sources</span>
-      </a>
-      <a class="lnav-link" href="catalog.html?tab=rubbings">
-        <span class="lnav-icon">◫</span>
-        <span class="lnav-label">Facsimiles</span>
-        <span class="lnav-hint">rubbings &amp; images</span>
-      </a>
-      <a class="lnav-link" href="authorities.html">
-        <span class="lnav-icon">◉</span>
-        <span class="lnav-label">Authorities</span>
-        <span class="lnav-hint">persons, institutions, place</span>
-      </a>
-      <a class="lnav-link" href="bibliography.html">
-        <span class="lnav-icon">❧</span>
-        <span class="lnav-label">Bibliography</span>
-        <span class="lnav-hint">primary &amp; secondary</span>
-      </a>
-      <a class="lnav-link" href="docs.html">
-        <span class="lnav-icon">⌘</span>
-        <span class="lnav-label">Docs</span>
-        <span class="lnav-hint">data model &amp; guides</span>
-      </a>
-    </nav>
+      <section class="lp-section" aria-labelledby="explore-title">
+        <div class="lp-head">
+          <h2 class="lp-title" id="explore-title">The catalogues <span class="cn" lang="zh-Hant">目錄</span></h2>
+        </div>
+        <div class="tiles-feature">
+          <a class="tile-feature" href="catalog.html">
+            <img src="img/landing/jiuri.jpg"
+                 alt="" width="600" height="400" loading="lazy" decoding="async" />
+            <span class="tile-body">
+              <span class="tile-label">Objects <span class="cn" lang="zh-Hant">器物</span></span>
+              <span class="tile-desc">Steles, cliff faces and other carriers of text, with where they stand.</span>
+            </span>
+          </a>
+          <a class="tile-feature" href="catalog.html?tab=inscriptions">
+            <img src="img/landing/zhongxing.jpg"
+                 alt="" width="600" height="400" loading="lazy" decoding="async" />
+            <span class="tile-body">
+              <span class="tile-label">Inscriptions <span class="cn" lang="zh-Hant">銘文</span></span>
+              <span class="tile-desc">The texts themselves, edited in TEI-EpiDoc.</span>
+            </span>
+          </a>
+          <a class="tile-feature" href="catalog.html?tab=rubbings">
+            <img src="img/landing/shuiniushan-detail.jpg"
+                 alt="" width="600" height="400" loading="lazy" decoding="async" />
+            <span class="tile-body">
+              <span class="tile-label">Rubbings <span class="cn" lang="zh-Hant">拓本</span></span>
+              <span class="tile-desc">Facsimiles from libraries and museums, viewable side by side.</span>
+            </span>
+          </a>
+        </div>
+        <p class="lp-credits">Images: inscribed cliff at Jiuri shan, Quanzhou, by Zhangzhugang, <a href="https://commons.wikimedia.org/wiki/File:Quanzhou_Jiuri_Shan_20120301-06.jpg">Wikimedia Commons</a>, CC BY-SA 4.0. 大唐中興頌 at Wuxi, Qiyang, by 松照庵, <a href="https://commons.wikimedia.org/wiki/File:大曆六年（771）大唐中興頌.jpg">Wikimedia Commons</a>, CC BY-SA 4.0. Rubbing of the Shuiniushan sutra, Harvard-Yenching Library, open access. Images reduced in size.</p>
+        <nav class="tiles-small" aria-label="More of the platform">
+          <a class="tile-small" href="map.html"><span class="tile-label">Map <span class="cn" lang="zh-Hant">地圖</span></span><span class="tile-desc">Sites and locations</span></a>
+          <a class="tile-small" href="sites.html"><span class="tile-label">Sites <span class="cn" lang="zh-Hant">遺址</span></span><span class="tile-desc">Temple and cliff complexes</span></a>
+          <a class="tile-small" href="authorities.html"><span class="tile-label">Authorities <span class="cn" lang="zh-Hant">規範</span></span><span class="tile-desc">Persons, institutions, places</span></a>
+          <a class="tile-small" href="bibliography.html"><span class="tile-label">Bibliography <span class="cn" lang="zh-Hant">書目</span></span><span class="tile-desc">Primary and secondary</span></a>
+          <a class="tile-small" href="docs.html"><span class="tile-label">Docs <span class="cn" lang="zh-Hant">文檔</span></span><span class="tile-desc">Data model and guides</span></a>
+        </nav>
+      </section>
 
-    <div class="log-widget" aria-label="Recent record changes">
-      <div class="log-widget-head">
-        <span class="log-widget-title">Recent changes</span>
-        <a href="logs.html" class="log-widget-more">View all →</a>
-      </div>
-      <div id="log-list"><div class="log-status">Loading…</div></div>
-    </div>
-
+      <section class="lp-section lp-changes" aria-labelledby="changes-title">
+        <div class="lp-head">
+          <h2 class="lp-title" id="changes-title">Recent changes <span class="cn" lang="zh-Hant">近期更新</span></h2>
+          <a href="logs.html" class="lp-more">View all</a>
+        </div>
+        <div id="log-list"><div class="log-status">Loading…</div></div>
+      </section>
+    </main>
     <div id="toast" role="status" aria-live="polite"></div>
     <script>
       (function () {

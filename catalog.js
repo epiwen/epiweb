@@ -15,6 +15,7 @@
   var selectedItem = null;
   var currentTab   = "objects";
   var pendingFile  = "";        // ?file= from a fresh nav — consumed once records finish loading
+  var pendingQuery = "";        // ?q= (e.g. from the start page's search) until the user edits the filter
   var showMine     = false;
   var rubSourceFilter = "all"; // Rubbings tab: filter by holding collection / source
   var siteFilter   = "all";    // Objects/Inscriptions: filter by site (origPlace / repository)
@@ -1899,7 +1900,7 @@
 
     // Reset search and preview when switching tabs
     var searchEl = document.getElementById("catalog-search");
-    if (searchEl) searchEl.value = "";
+    if (searchEl) searchEl.value = pendingQuery;
     clearPreview();
 
     // Only blank the catalog with the full error when NOTHING loaded. If the
@@ -1916,6 +1917,7 @@
       renderRubbingsCatalog(rubs);
       showRubbingRepositories(rubs);   // default detail panel (until a rubbing is selected)
     }
+    if (pendingQuery) filterCatalog(pendingQuery);
   }
 
 
@@ -2312,6 +2314,7 @@
     });
 
     document.getElementById("catalog-search").addEventListener("input", function () {
+      pendingQuery = "";
       filterCatalog(this.value);
     });
 
@@ -2341,6 +2344,7 @@
     var fileParam = _sp.get("file") || "";
     currentTab = tabParam;
     pendingFile = fileParam;
+    pendingQuery = (_sp.get("q") || "").trim();
 
     // Records now live in the Stone Sutras corpus collection (default-on) and any
     // enabled collections; authorities + biblio stay in the always-on core.
