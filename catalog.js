@@ -1886,7 +1886,18 @@
     // Update nav active state
     Array.prototype.forEach.call(document.querySelectorAll(".sitenav-link[data-tab]"), function (link) {
       link.classList.toggle("active", link.dataset.tab === tab);
+      if (link.closest(".cat-tabs")) {
+        if (link.dataset.tab === tab) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
     });
+
+    // Page heading in the catalogue band
+    var TAB_TITLES = { objects: ["Objects", "器物"], inscriptions: ["Inscriptions", "銘文"], rubbings: ["Rubbings", "拓本"] };
+    var pageTitle = document.getElementById("cat-page-title");
+    if (pageTitle && TAB_TITLES[tab]) {
+      pageTitle.innerHTML = TAB_TITLES[tab][0] + ' <span class="cn" lang="zh-Hant">' + TAB_TITLES[tab][1] + '</span>';
+    }
 
     // Update "+ New" add button
     var addBtn = document.getElementById("btn-add-new");
