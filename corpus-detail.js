@@ -77,7 +77,38 @@
       "<h1>" + esc(r.title_zh || "?") + "</h1>" +
       (sub.length ? '<p class="cd-sub">' + sub.join(" · ") + "</p>" : "") +
       '<div class="cd-tags">' + tags + "</div>" +
-      "<h3>Work</h3>" + facts + desc + holdings + evidence + (r.sbb_toc ? '<div id="cd-toc"></div>' : "");
+      "<h3>Work</h3>" + facts + desc + holdings + evidence + (r.sbb_toc ? '<div id="cd-entries"></div><div id="cd-toc"></div>' : "");
+  }
+
+  function fold(s) { return window.EpiVariants ? EpiVariants.fold(s) : String(s == null ? "" : s).toLowerCase(); }
+
+  // Contents transcribed entry by entry: corpora-entries/<id>.json. A folder of
+  // its own because build_corpora.py empties corpora-toc/ on every run. Most
+  // corpora have no such file, and then only the OCR text below is shown.
+  function loadEntries(r) {
+    fetch("corpora-entries/" + encodeURIComponent(r.id) + ".json?v=1").then(function (x) { return x.ok ? x.json() : null; }).then(function (d) {
+      var box = el("cd-entries"); if (!box || !d || !d.volumes) return;
+      box.innerHTML = '<h3>目錄 Contents' + (d.part ? " · " + esc(d.part) : "") + ' <span class="cd-note">(' + d.count + " entries)</span></h3>" +
+        '<p class="cd-note">' + esc(d.note || "") + (d.source ? ' <a target="_blank" rel="noopener" href="' + esc(d.source) + '">scan ↗</a>' : "") + "</p>" +
+        '<input type="search" id="ce-q" class="catalog-searchbox" aria-label="Filter contents by title or date" placeholder="Filter by title or date…">' +
+        '<div id="ce-wrap"></div>';
+      function draw() {
+        var q = fold(el("ce-q").value.trim()), n = 0;
+        var body = d.volumes.map(function (v) {
+          var list = v.entries.filter(function (e) { return !q || fold(e.title + " " + e.date).indexOf(q) !== -1; });
+          n += list.length;
+          if (!list.length) return "";
+          return '<tbody><tr class="ce-vol"><th colspan="4" scope="rowgroup">' + esc(v.title) +
+            ' <span class="cd-note">本册主編 ' + esc(v.editor) + " · " + (q ? list.length + " of " : "") + v.count + "</span></th></tr>" +
+            list.map(function (e) {
+              return '<tr><td class="num">' + e.seq + "</td><td>" + esc(e.title) + "</td><td>" + esc(e.date) + '</td><td class="num">' + e.page + "</td></tr>";
+            }).join("") + "</tbody>";
+        }).join("");
+        el("ce-wrap").innerHTML = n ? '<table class="ce-table"><thead><tr><th class="num">#</th><th>Title 題名</th><th>Date 年代</th><th class="num">Page 頁</th></tr></thead>' + body + "</table>"
+          : '<p class="cd-note">No entries match.</p>';
+      }
+      el("ce-q").addEventListener("input", draw); draw();
+    }).catch(function () {});
   }
 
   function loadToc(r) {
@@ -94,7 +125,7 @@
       var r = ((d && d.corpora) || []).filter(function (x) { return x.id === ID; })[0];
       if (!r) { el("cd-content").innerHTML = '<p class="catalog-loading">Corpus “' + esc(ID) + '” not found.</p>'; return; }
       document.title = "Epiwen · " + (r.title_zh || "Corpus");
-      render(r); if (r.sbb_toc) loadToc(r);
+      render(r); if (r.sbb_toc) { loadEntries(r); loadToc(r); }
     }).catch(function () { el("cd-content").innerHTML = '<p class="catalog-loading">Could not load modern-corpora.json.</p>'; });
   });
 })();

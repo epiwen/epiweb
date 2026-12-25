@@ -38,6 +38,11 @@
       details.cd-toc pre { max-height: 28rem; overflow: auto; white-space: pre-wrap; word-break: break-word;
         background: #f6f7f9; border: 1px solid var(--line, #e7e3da); border-radius: 6px; padding: .6rem .8rem;
         font-size: .82rem; line-height: 1.45; font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+      .ce-table { width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: .6rem; }
+      .ce-table th, .ce-table td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .ce-table thead th { font-weight: 600; white-space: nowrap; }
+      .ce-table .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+      .ce-table .ce-vol th { padding-top: 1rem; font-weight: 600; }
     </style>
   </head>
   <body>
@@ -105,7 +110,7 @@
 
     <div id="toast" role="status" aria-live="polite"></div>
     <script src="variants.js"></script>
-    <script src="corpus-detail.js"></script>
+    <script src="corpus-detail.js?v=2"></script>
     <script src="nav.js?v=6"></script>
   </body>
 </html>
