@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Epiwen · Catalog</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
-    <script src="auth.js?v=4"></script>
+    <link rel="stylesheet" href="styles.css?v=8" />
+    <script src="auth.js?v=5"></script>
     <script src="data.js"></script>
     <script src="bookmarks.js"></script>
   </head>
@@ -66,7 +66,7 @@
             </div>
           </div>
         </nav>
-      <div class="topbar-end"><a href="bookmarks.html" class="topbar-icon" title="Bookmarks">🔖</a><button onclick="EpiAuth.signOut()" class="btn small">Sign out</button></div>
+      <div class="topbar-end"><a href="bookmarks.html" class="topbar-icon" title="Bookmarks" aria-label="Bookmarks"><span aria-hidden="true">🔖</span></a><button onclick="EpiAuth.signOut()" class="btn small">Sign out</button></div>
     </header>
 
     <div id="collections-bar" class="collections-bar" style="display:none"></div>
@@ -81,8 +81,8 @@
               <input type="search" id="catalog-search" class="catalog-searchbox"
                      placeholder="Filter…" aria-label="filter catalog" />
               <span class="view-mode-toggle" id="cat-view-mode" role="group" aria-label="view mode">
-                <button type="button" data-mode="cards" class="active">Cards</button>
-                <button type="button" data-mode="table">Table</button>
+                <button type="button" data-mode="cards" class="active" aria-pressed="true">Cards</button>
+                <button type="button" data-mode="table" aria-pressed="false">Table</button>
               </span>
             </div>
           </div>
@@ -103,12 +103,13 @@
         <div class="preview-head">
           <span id="preview-title">Select a record to preview</span>
           <div class="preview-head-right">
-            <div class="view-toggle" id="cat-view-toggle" style="display:none">
-              <button class="view-btn cat-view-btn active" data-view="html">Preview</button>
-              <button class="view-btn cat-view-btn"        data-view="xml">XML</button>
+            <div class="view-toggle" id="cat-view-toggle" role="group" aria-label="preview format" style="display:none">
+              <button type="button" class="view-btn cat-view-btn active" data-view="html" aria-pressed="true">Preview</button>
+              <button type="button" class="view-btn cat-view-btn"        data-view="xml" aria-pressed="false">XML</button>
             </div>
             <button id="preview-copy" class="btn small" style="display:none">Copy XML</button>
-            <button id="preview-delete" class="btn small btn-danger" style="display:none" title="Delete this record's file from GitHub">🗑 Delete</button>
+            <button id="preview-close" class="btn small preview-close" type="button">Close</button>
+            <button id="preview-delete" class="btn small btn-danger" style="display:none" title="Delete this record's file from GitHub"><span aria-hidden="true">🗑</span> Delete</button>
           </div>
         </div>
         <div id="cat-html-view" class="hp-pane" style="display:none"></div>
@@ -132,8 +133,8 @@
     <script src="cite-resolve.js?v=4"></script>
     <script src="cite-view.js?v=4"></script>
     <script src="book-entities.js?v=6"></script>
-    <script src="catalog.js?v=3"></script>
+    <script src="catalog.js?v=5"></script>
     <script src="modal.js"></script>
-    <script src="nav.js"></script>
+    <script src="nav.js?v=2"></script>
   </body>
 </html>

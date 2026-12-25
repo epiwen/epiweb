@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Epiwen · Time</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
-    <script src="auth.js?v=4"></script>
+    <link rel="stylesheet" href="styles.css?v=8" />
+    <script src="auth.js?v=5"></script>
     <style>
       .time-layout { display: flex; gap: 0; min-height: calc(100vh - 3.2rem); }
       .time-pane   { flex: 0 0 20rem; border-right: 1px solid var(--border); overflow-y: auto; padding: .5rem 0; }
@@ -91,7 +91,7 @@
           </div>
         </div>
       </nav>
-      <div class="topbar-end"><a href="bookmarks.html" class="topbar-icon" title="Bookmarks">🔖</a><button onclick="EpiAuth.signOut()" class="btn small">Sign out</button></div>
+      <div class="topbar-end"><a href="bookmarks.html" class="topbar-icon" title="Bookmarks" aria-label="Bookmarks"><span aria-hidden="true">🔖</span></a><button onclick="EpiAuth.signOut()" class="btn small">Sign out</button></div>
     </header>
 
     <div class="time-layout">
@@ -790,6 +790,6 @@
 
     })();
     </script>
-    <script src="nav.js"></script>
+    <script src="nav.js?v=2"></script>
   </body>
 </html>
